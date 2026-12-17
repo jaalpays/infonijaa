@@ -1,0 +1,1800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>John Albert P. Alpay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --toggle-bg: #e2e8f0;
+      --toggle-icon: #0f172a;
+    }
+
+    body.dark {
+      --bg: #0b1120;
+      --card: #111827;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #1e293b;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --toggle-bg: #1e293b;
+      --toggle-icon: #f8fafc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 2rem 1.25rem 4rem;
+      transition: background 0.25s ease, color 0.25s ease;
+      overflow: hidden;
+    }
+
+    body.opened {
+      overflow: auto;
+    }
+
+    /* --- INTRO / LOADING SCREEN --- */
+    .intro-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s ease;
+    }
+
+    .intro-overlay.hide {
+      opacity: 0;
+      transform: scale(1.06);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .intro-avatar-wrap {
+      width: 145px;
+      height: 145px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--accent), #818cf8);
+      box-shadow: 0 12px 32px rgba(37, 99, 235, 0.2);
+      margin-bottom: 1.35rem;
+      animation: spinSlow 6s linear infinite;
+    }
+
+    .intro-avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--card);
+      display: block;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .intro-name {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.45rem;
+      color: var(--text);
+    }
+
+    .intro-hint {
+      font-family: 'Caveat', cursive;
+      font-size: 1.35rem;
+      color: var(--muted);
+      animation: pulseText 1.8s ease-in-out infinite;
+    }
+
+    @keyframes pulseText {
+      0%, 100% { opacity: 0.45; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(-2px); }
+    }
+
+    /* --- MAIN CONTAINER --- */
+    .container {
+      width: 100%;
+      max-width: 440px;
+      text-align: center;
+      position: relative;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body.opened .container {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* --- SCROLL REVEAL --- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .theme-btn {
+      position: fixed;
+      top: 1.1rem;
+      right: 1.1rem;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--toggle-bg);
+      color: var(--toggle-icon);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 1rem;
+      z-index: 20;
+      transition: transform 0.2s ease, opacity 0.5s ease;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    body.opened .theme-btn {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .theme-btn:hover {
+      transform: scale(1.06);
+    }
+
+    .avatar-wrap {
+      width: 148px;
+      height: 148px;
+      margin: 1.5rem auto 1.1rem;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--accent), #818cf8);
+      box-shadow: 0 10px 28px rgba(37, 99, 235, 0.16);
+      cursor: pointer;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+    }
+
+    .avatar-wrap:hover {
+      transform: scale(1.04);
+      box-shadow: 0 14px 34px rgba(37, 99, 235, 0.25);
+    }
+
+    .avatar-wrap:active {
+      transform: scale(0.97);
+    }
+
+    .avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--card);
+      display: block;
+    }
+
+    /* --- IMAGE & PROFILE LIGHTBOX / VIEWER --- */
+    .media-viewer {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(10px);
+      z-index: 1200;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.45s ease;
+    }
+
+    .media-viewer.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .viewer-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: 92vw;
+      transform: scale(0.75) translateY(18px);
+      opacity: 0;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    }
+
+    .media-viewer.active .viewer-stage {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+    }
+
+    .viewer-frame {
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      padding: 5px;
+      background: linear-gradient(135deg, var(--accent), #818cf8);
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+      animation: slowDrift 7.5s ease-in-out infinite;
+    }
+
+    .viewer-frame img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--card);
+      display: block;
+    }
+
+    .media-viewer.rect-mode .viewer-frame {
+      width: min(360px, 88vw);
+      height: auto;
+      max-height: 70vh;
+      border-radius: 18px;
+      padding: 4px;
+    }
+
+    .media-viewer.rect-mode .viewer-frame img {
+      width: 100%;
+      height: auto;
+      max-height: calc(70vh - 8px);
+      border-radius: 14px;
+      object-fit: contain;
+    }
+
+    @keyframes slowDrift {
+      0% { transform: translate3d(0px, 0px, 0) rotate(-1.2deg) scale(1); }
+      33% { transform: translate3d(4px, -7px, 0) rotate(1deg) scale(1.015); }
+      66% { transform: translate3d(-4px, 5px, 0) rotate(-0.8deg) scale(0.992); }
+      100% { transform: translate3d(0px, 0px, 0) rotate(-1.2deg) scale(1); }
+    }
+
+    .viewer-caption {
+      margin-top: 1.15rem;
+      color: #f8fafc;
+      font-size: 1.05rem;
+      font-weight: 600;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+      text-align: center;
+    }
+
+    .viewer-sub {
+      margin-top: 0.25rem;
+      font-family: 'Caveat', cursive;
+      font-size: 1.3rem;
+      color: rgba(248, 250, 252, 0.82);
+    }
+
+    .name-row {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      margin-bottom: 0.2rem;
+    }
+
+    h1 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .verified {
+      color: #1d9bf0;
+      font-size: 1.2rem;
+    }
+
+    .script-greeting {
+      font-family: 'Caveat', cursive;
+      font-size: 1.65rem;
+      color: var(--muted);
+      min-height: 2.2rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.25rem;
+      background: var(--text);
+      margin-left: 2px;
+      vertical-align: middle;
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.45rem;
+      padding: 0.9rem 0.25rem;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.35rem;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 0.2rem;
+    }
+
+    .eye-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      color: var(--text);
+      margin-bottom: 0.15rem;
+      animation: blinkEye 3.5s infinite ease-in-out;
+    }
+
+    @keyframes blinkEye {
+      0%, 44%, 48%, 92%, 96%, 100% { transform: scaleY(1); }
+      46%, 94% { transform: scaleY(0.1); }
+    }
+
+    .stat-value {
+      font-size: 0.84rem;
+      font-weight: 700;
+      word-break: break-word;
+    }
+
+    .website-box {
+      margin-bottom: 1.25rem;
+      font-size: 0.92rem;
+    }
+
+    .website-box .label {
+      font-family: 'Caveat', cursive;
+      font-size: 1.25rem;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 0.15rem;
+    }
+
+    .website-box a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      word-break: break-all;
+    }
+
+    .website-box a:hover {
+      text-decoration: underline;
+    }
+
+    .quick-socials {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .quick-socials a {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      text-decoration: none;
+      font-size: 1.1rem;
+      transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .quick-socials a:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .status-line {
+      margin-bottom: 1.75rem;
+    }
+
+    .time-greet {
+      font-family: 'Caveat', cursive;
+      font-size: 1.5rem;
+      margin-bottom: 0.15rem;
+    }
+
+    .weather-text {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.15rem;
+      text-align: left;
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 0.85rem;
+      font-weight: 600;
+    }
+
+    .social-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .social-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 0.9rem;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .social-item:hover {
+      border-color: var(--accent);
+      transform: translateX(2px);
+    }
+
+    .social-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .social-left i {
+      font-size: 1.15rem;
+      color: var(--accent);
+      width: 20px;
+      text-align: center;
+    }
+
+    .social-name {
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: block;
+    }
+
+    .social-handle {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .bio-text {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--text);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.85rem;
+    }
+
+    .tag {
+      font-size: 0.76rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* --- MOBILE LEGENDS CARD --- */
+    .ml-img-wrap {
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 0.9rem;
+      background: var(--bg);
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .ml-img-wrap:hover {
+      transform: scale(1.015);
+      border-color: var(--accent);
+    }
+
+    .ml-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+
+    .ml-tap-hint {
+      position: absolute;
+      right: 0.6rem;
+      bottom: 0.6rem;
+      background: rgba(15, 23, 42, 0.75);
+      color: #f8fafc;
+      font-size: 0.72rem;
+      padding: 0.25rem 0.55rem;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+
+    .ml-info-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .ml-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    .ml-label {
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .ml-value {
+      font-weight: 700;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .copy-id-btn {
+      margin-top: 0.35rem;
+      width: 100%;
+      padding: 0.6rem 0.9rem;
+      border-radius: 10px;
+      border: none;
+      background: var(--accent);
+      color: #ffffff;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .copy-id-btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    /* --- FAVORITE SONGS PLAYER (SCROLLABLE + AUTO-SLIDE LONG TITLES) --- */
+    .song-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      max-height: 295px;
+      overflow-y: auto;
+      padding-right: 0.3rem;
+      scroll-behavior: smooth;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
+    }
+
+    .song-list::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .song-list::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 999px;
+    }
+
+    .song-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.75rem 0.9rem;
+      transition: border-color 0.2s ease, background 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .song-card.playing {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .song-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .song-meta {
+      min-width: 0;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .song-line {
+      display: inline-block;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      will-change: transform;
+    }
+
+    .song-line.marquee {
+      animation: slideSongTitle var(--slide-duration, 8s) ease-in-out infinite alternate;
+    }
+
+    @keyframes slideSongTitle {
+      0%, 15% {
+        transform: translateX(0);
+      }
+      85%, 100% {
+        transform: translateX(calc(-1 * var(--slide-distance, 0px)));
+      }
+    }
+
+    .song-sep {
+      color: var(--muted);
+      margin: 0 0.25rem;
+      font-weight: 400;
+    }
+
+    .song-title {
+      font-weight: 600;
+    }
+
+    .song-play-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: var(--accent);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      font-size: 0.85rem;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .song-play-btn:hover {
+      transform: scale(1.06);
+      opacity: 0.94;
+    }
+
+    .song-progress-wrap {
+      margin-top: 0.65rem;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .song-seek {
+      flex: 1;
+      accent-color: var(--accent);
+      cursor: pointer;
+      height: 4px;
+    }
+
+    .song-time {
+      font-size: 0.72rem;
+      color: var(--muted);
+      min-width: 34px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .song-note {
+      margin-top: 0.75rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-align: center;
+      font-weight: 500;
+    }
+
+    /* --- MY FAMILY (SINGLE CARD + SUBSECTIONS + SCROLLABLE BODY) --- */
+    .family-scroll-box {
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 0.3rem;
+      scroll-behavior: smooth;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
+    }
+
+    .family-scroll-box::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .family-scroll-box::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 999px;
+    }
+
+    .family-group-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin: 0.25rem 0 0.55rem;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .family-group-title.siblings-title {
+      margin-top: 1.05rem;
+    }
+
+    .family-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .family-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.75rem 0.85rem;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .family-item:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .family-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .family-name {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .family-badge {
+      font-size: 0.66rem;
+      font-weight: 600;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .family-desc {
+      font-size: 0.79rem;
+      line-height: 1.48;
+      color: var(--muted);
+    }
+
+    /* --- GUESTBOOK / MESSAGE WALL --- */
+    .gb-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .gb-row {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .gb-input,
+    .gb-textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.65rem 0.8rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .gb-input:focus,
+    .gb-textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .gb-input:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .gb-textarea {
+      min-height: 76px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+
+    .gb-anon-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .gb-anon-label input {
+      accent-color: var(--accent);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    .gb-submit-btn {
+      width: 100%;
+      padding: 0.65rem 1rem;
+      border: none;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #ffffff;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .gb-submit-btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .gb-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      max-height: 290px;
+      overflow-y: auto;
+      padding-right: 0.25rem;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
+    }
+
+    .gb-list::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .gb-list::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 999px;
+    }
+
+    .gb-empty {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: center;
+      padding: 1rem 0.5rem;
+      background: var(--bg);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+    }
+
+    .gb-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.72rem 0.85rem;
+    }
+
+    .gb-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .gb-sender {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .gb-sender.anon {
+      color: var(--accent);
+    }
+
+    .gb-time {
+      font-size: 0.68rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .gb-text {
+      font-size: 0.82rem;
+      line-height: 1.48;
+      color: var(--text);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .footer-note {
+      margin-top: 1.5rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <!-- INTRO / LOADING SCREEN -->
+  <div class="intro-overlay" id="introOverlay" role="button" tabindex="0" aria-label="Tap to open profile">
+    <div class="intro-avatar-wrap">
+      <img
+        class="intro-avatar"
+        src="profile.jpg"
+        alt="John Albert P. Alpay"
+        onerror="this.src='https://api.dicebear.com/9.x/initials/svg?seed=John%20Albert%20P.%20Alpay'"
+      />
+    </div>
+    <div class="intro-name">John Albert P. Alpay</div>
+    <div class="intro-hint">tap to open</div>
+  </div>
+
+  <!-- PROFILE & ML IMAGE VIEWER / LIGHTBOX -->
+  <div class="media-viewer" id="mediaViewer" role="dialog" aria-modal="true" aria-label="Image preview">
+    <div class="viewer-stage">
+      <div class="viewer-frame">
+        <img id="viewerImg" src="profile.jpg" alt="Preview" />
+      </div>
+      <div class="viewer-caption" id="viewerCaption">John Albert P. Alpay</div>
+      <div class="viewer-sub">tap anywhere or press back to close</div>
+    </div>
+  </div>
+
+  <button class="theme-btn" id="themeToggle" aria-label="Toggle dark mode" title="Toggle Dark/Light Mode">
+    <i class="fas fa-moon" id="themeIcon"></i>
+  </button>
+
+  <main class="container">
+    <div class="avatar-wrap" id="openProfileBtn" title="Tap to view profile">
+      <img
+        class="avatar"
+        src="profile.jpg"
+        alt="John Albert P. Alpay"
+        onerror="this.src='https://api.dicebear.com/9.x/initials/svg?seed=John%20Albert%20P.%20Alpay'"
+      />
+    </div>
+
+    <div class="name-row">
+      <h1>John Albert P. Alpay</h1>
+      <i class="fas fa-circle-check verified" title="Verified"></i>
+    </div>
+
+    <div class="script-greeting">
+      <span id="typedText"></span><span class="cursor"></span>
+    </div>
+
+    <!-- Stats Row -->
+    <section class="stats" aria-label="Profile stats">
+      <div>
+        <div class="stat-label">Birthday</div>
+        <div class="stat-value">09-04-2010</div>
+      </div>
+      <div>
+        <div class="stat-label">Likes</div>
+        <div class="stat-value">+100M</div>
+      </div>
+      <div>
+        <div class="stat-label">Location</div>
+        <div class="stat-value" id="userLocation">Philippines</div>
+      </div>
+      <div>
+        <div class="stat-label eye-icon" title="Views" aria-label="Views">
+          <i class="fa-regular fa-eye"></i>
+        </div>
+        <div class="stat-value" id="viewCount">...</div>
+      </div>
+    </section>
+
+    <div class="website-box">
+      <span class="label">website:</span>
+      <a href="https://example.com" target="_blank" rel="noopener noreferrer">https://example.com</a>
+    </div>
+
+    <!-- Quick Icon Row (Synced with your actual usernames) -->
+    <div class="quick-socials" aria-label="Quick social links">
+      <a href="https://facebook.com/howaawaaw" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+        <i class="fab fa-facebook-f"></i>
+      </a>
+      <a href="https://instagram.com/howaawaaw" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+        <i class="fab fa-instagram"></i>
+      </a>
+      <a href="https://tiktok.com/@howawawaow" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+        <i class="fab fa-tiktok"></i>
+      </a>
+      <a href="https://youtube.com/@howawawaaaaw" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+        <i class="fab fa-youtube"></i>
+      </a>
+      <a href="mailto:johnalbertpalpay@gmail.com" aria-label="Email">
+        <i class="fas fa-envelope"></i>
+      </a>
+    </div>
+
+    <div class="status-line">
+      <div class="time-greet" id="timeGreeting">Good afternoon ☀️</div>
+      <div class="weather-text" id="weatherStatus">Loading weather...</div>
+    </div>
+
+    <!-- About / Info -->
+    <section class="section-card reveal">
+      <div class="section-title">About & Info</div>
+      <p class="bio-text">
+        wala pa akong maisip, pero lalagyan ko ‘to
+      </p>
+      <div class="tag-row">
+        <span class="tag">Grade 9 Student</span>
+        <span class="tag" id="ageTag">16 Years Old</span>
+        <span class="tag">Creator</span>
+      </div>
+    </section>
+
+    <!-- Social Media Accounts -->
+    <section class="section-card reveal">
+      <div class="section-title">Social Media Accounts</div>
+      <div class="social-list">
+        <a class="social-item" href="https://facebook.com/howaawaaw" target="_blank" rel="noopener noreferrer">
+          <div class="social-left">
+            <i class="fab fa-facebook"></i>
+            <div>
+              <span class="social-name">Facebook</span>
+              <span class="social-handle">@howaawaaw</span>
+            </div>
+          </div>
+          <i class="fas fa-arrow-up-right-from-square" style="font-size:0.8rem;color:var(--muted);"></i>
+        </a>
+
+        <a class="social-item" href="https://instagram.com/howaawaaw" target="_blank" rel="noopener noreferrer">
+          <div class="social-left">
+            <i class="fab fa-instagram"></i>
+            <div>
+              <span class="social-name">Instagram</span>
+              <span class="social-handle">@howaawaaw</span>
+            </div>
+          </div>
+          <i class="fas fa-arrow-up-right-from-square" style="font-size:0.8rem;color:var(--muted);"></i>
+        </a>
+
+        <a class="social-item" href="https://tiktok.com/@howawawaow" target="_blank" rel="noopener noreferrer">
+          <div class="social-left">
+            <i class="fab fa-tiktok"></i>
+            <div>
+              <span class="social-name">TikTok</span>
+              <span class="social-handle">@howawawaow</span>
+            </div>
+          </div>
+          <i class="fas fa-arrow-up-right-from-square" style="font-size:0.8rem;color:var(--muted);"></i>
+        </a>
+
+        <a class="social-item" href="https://youtube.com/@howawawaaaaw" target="_blank" rel="noopener noreferrer">
+          <div class="social-left">
+            <i class="fab fa-youtube"></i>
+            <div>
+              <span class="social-name">YouTube</span>
+              <span class="social-handle">@howawawaaaaw</span>
+            </div>
+          </div>
+          <i class="fas fa-arrow-up-right-from-square" style="font-size:0.8rem;color:var(--muted);"></i>
+        </a>
+
+        <a class="social-item" href="mailto:johnalbertpalpay@gmail.com">
+          <div class="social-left">
+            <i class="fas fa-envelope"></i>
+            <div>
+              <span class="social-name">Email</span>
+              <span class="social-handle">johnalbertpalpay@gmail.com</span>
+            </div>
+          </div>
+          <i class="fas fa-paper-plane" style="font-size:0.8rem;color:var(--muted);"></i>
+        </a>
+      </div>
+    </section>
+
+    <!-- MOBILE LEGENDS: BANG BANG SECTION -->
+    <section class="section-card reveal">
+      <div class="section-title"><i class="fas fa-gamepad" style="margin-right:0.35rem;"></i> Mobile Legends</div>
+      <div class="ml-img-wrap" id="openMlBtn" title="Tap to view ML profile screenshot">
+        <img class="ml-img" id="mlImgEl" src="ml-profile.jpg" alt="Mobile Legends Profile - fɪᴢᴇᴏɴ๋࣭" />
+        <span class="ml-tap-hint"><i class="fas fa-expand"></i> Tap to view</span>
+      </div>
+      <div class="ml-info-box">
+        <div class="ml-row">
+          <span class="ml-label">IGN</span>
+          <span class="ml-value">fɪᴢᴇᴏɴ๋࣭</span>
+        </div>
+        <div class="ml-row">
+          <span class="ml-label">ID / Server</span>
+          <span class="ml-value" id="mlIdText">2012895248 (17145)</span>
+        </div>
+        <button class="copy-id-btn" id="copyMlIdBtn" type="button">
+          <i class="far fa-copy"></i> Copy ID
+        </button>
+      </div>
+    </section>
+
+    <!-- FAVORITE SONGS SECTION -->
+    <section class="section-card reveal">
+      <div class="section-title"><i class="fas fa-music" style="margin-right:0.35rem;"></i> Favorite Songs</div>
+      <div class="song-list" id="songsList">
+        <div class="song-card" data-src="song1.mp3">
+          <div class="song-top">
+            <div class="song-meta">
+              <div class="song-line">
+                <span class="song-artist">Ghelee</span>
+                <span class="song-sep">•</span>
+                <span class="song-title">Closer</span>
+              </div>
+            </div>
+            <button class="song-play-btn" type="button" aria-label="Play or pause Song">
+              <i class="fas fa-play"></i>
+            </button>
+          </div>
+          <div class="song-progress-wrap">
+            <input class="song-seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek Song" />
+            <span class="song-time">0:00</span>
+          </div>
+        </div>
+
+        <div class="song-card" data-src="song2.mp3">
+          <div class="song-top">
+            <div class="song-meta">
+              <div class="song-line">
+                <span class="song-artist">Artist Name</span>
+                <span class="song-sep">•</span>
+                <span class="song-title">Song Title</span>
+              </div>
+            </div>
+            <button class="song-play-btn" type="button" aria-label="Play or pause Song">
+              <i class="fas fa-play"></i>
+            </button>
+          </div>
+          <div class="song-progress-wrap">
+            <input class="song-seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek Song" />
+            <span class="song-time">0:00</span>
+          </div>
+        </div>
+
+        <!-- Kapag magdadagdag ka pa ng kanta, i-copy mo lang yung buong <div class="song-card">...</div> sa taas. Kapag 3 o higit pa, magiging scrollable na siya! -->
+      </div>
+      <p class="song-note">KANTAHIN MO PARA SA'KIN</p>
+    </section>
+
+    <!-- MY FAMILY SECTION -->
+    <section class="section-card reveal">
+      <div class="section-title"><i class="fas fa-heart" style="margin-right:0.35rem; color:#ef4444;"></i> MY FAMILY</div>
+
+      <div class="family-scroll-box">
+        <!-- Sub-section 1: My Parents -->
+        <div class="family-group-title"><i class="fas fa-user-shield"></i> My Parents</div>
+        <div class="family-list">
+          <div class="family-item">
+            <div class="family-header">
+              <span class="family-name">Elmer M. Alpay</span>
+              <span class="family-badge">Father</span>
+            </div>
+            <p class="family-desc">
+              Tatay ko, isang napakasipag na ama na kahit may pagkakataong naghihirap kami ay hindi siya sumuko, hindi niya kami pinabayaan. Kaya mahal na mahal ko 'to e.
+            </p>
+          </div>
+
+          <div class="family-item">
+            <div class="family-header">
+              <span class="family-name">Rosalie P. Alpay</span>
+              <span class="family-badge">Mother</span>
+            </div>
+            <p class="family-desc">
+              Nanay ko, isang napakasipag din nitong nanay ko na 'to, tuwing umaga kapag kami ay papasok ng mga kapatid, mas nauuna pa siyang magising para lang ipaghanda kami ng aming babahnin at ng aming almusal, kaya mahal na mahal ko rin 'to e.
+            </p>
+          </div>
+        </div>
+
+        <!-- Sub-section 2: My Siblings -->
+        <div class="family-group-title siblings-title"><i class="fas fa-users"></i> My Siblings</div>
+        <div class="family-list">
+          <div class="family-item">
+            <div class="family-header">
+              <span class="family-name">Allen P. Alpay</span>
+              <span class="family-badge">Eldest Sister</span>
+            </div>
+            <p class="family-desc">
+              Panganay namin tong kapatid, napakasipag nitong ate ko na 'to, siya nagpapa-aral saming mga magkakapatid, sinusuportahan niya kami sa mga pangarap namin, kaya mahal na mahal ko 'tong ate ko na 'to.
+            </p>
+          </div>
+
+          <!-- Magdagdag pa ng kapatid sa pamamagitan ng pag-copy ng <div class="family-item">...</div> sa taas -->
+        </div>
+      </div>
+    </section>
+
+    <!-- GUESTBOOK / MESSAGE WALL (Pinakababa) -->
+    <section class="section-card reveal">
+      <div class="section-title"><i class="fas fa-comments" style="margin-right:0.35rem;"></i> Message Wall / Guestbook</div>
+
+      <form class="gb-form" id="gbForm">
+        <div class="gb-row">
+          <input class="gb-input" id="gbName" type="text" maxlength="40" placeholder="Your name (e.g. John)" />
+          <label class="gb-anon-label" title="Hide your name">
+            <input type="checkbox" id="gbAnon" />
+            Anonymous
+          </label>
+        </div>
+        <textarea class="gb-textarea" id="gbMessage" maxlength="300" placeholder="Mag-iwan ka ng message o comment dito..." required></textarea>
+        <button class="gb-submit-btn" type="submit">
+          <i class="fas fa-paper-plane"></i> Send Message
+        </button>
+      </form>
+
+      <div class="gb-list" id="gbList"></div>
+    </section>
+
+    <p class="footer-note reveal">© 2026 John Albert P. Alpay</p>
+  </main>
+
+  <audio id="sharedAudio" preload="metadata"></audio>
+
+  <script>
+    // 0. INTRO SCREEN ("Tap to Open")
+    const introOverlay = document.getElementById('introOverlay');
+    function openPortfolio() {
+      introOverlay.classList.add('hide');
+      document.body.classList.add('opened');
+      setTimeout(() => {
+        checkReveals();
+        updateSongMarquees();
+      }, 300);
+    }
+
+    introOverlay.addEventListener('click', openPortfolio);
+    introOverlay.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') openPortfolio();
+    });
+
+    // 0B. PROFILE & ML IMAGE VIEWER
+    const openProfileBtn = document.getElementById('openProfileBtn');
+    const openMlBtn = document.getElementById('openMlBtn');
+    const mlImgEl = document.getElementById('mlImgEl');
+    const mediaViewer = document.getElementById('mediaViewer');
+    const viewerImg = document.getElementById('viewerImg');
+    const viewerCaption = document.getElementById('viewerCaption');
+    let viewerOpenFromHistory = false;
+
+    function openMediaViewer({ src, caption, isRect = false }) {
+      if (mediaViewer.classList.contains('active')) return;
+      viewerImg.src = src;
+      viewerImg.alt = caption;
+      viewerCaption.textContent = caption;
+      mediaViewer.classList.toggle('rect-mode', isRect);
+      mediaViewer.classList.add('active');
+      history.pushState({ mediaViewerOpen: true }, '');
+    }
+
+    function closeMediaViewer(fromPopstate = false) {
+      if (!mediaViewer.classList.contains('active')) return;
+      mediaViewer.classList.remove('active');
+      if (!fromPopstate && history.state && history.state.mediaViewerOpen) {
+        viewerOpenFromHistory = true;
+        history.back();
+      }
+    }
+
+    openProfileBtn.addEventListener('click', () => {
+      openMediaViewer({
+        src: 'profile.jpg',
+        caption: 'John Albert P. Alpay',
+        isRect: false
+      });
+    });
+
+    openMlBtn.addEventListener('click', () => {
+      openMediaViewer({
+        src: mlImgEl.currentSrc || 'ml-profile.jpg',
+        caption: 'fɪᴢᴇᴏɴ๋࣭ • 2012895248 (17145)',
+        isRect: true
+      });
+    });
+
+    mediaViewer.addEventListener('click', () => closeMediaViewer(false));
+
+    window.addEventListener('popstate', () => {
+      if (viewerOpenFromHistory) {
+        viewerOpenFromHistory = false;
+        return;
+      }
+      if (mediaViewer.classList.contains('active')) {
+        closeMediaViewer(true);
+      }
+    });
+
+    // AUTO-CALCULATE AGE FROM BIRTHDAY (09-04-2010)
+    (function updateAge() {
+      const ageTag = document.getElementById('ageTag');
+      if (!ageTag) return;
+      const today = new Date();
+      const birthYear = 2010;
+      const birthMonth = 8; // September (0-indexed)
+      const birthDay = 4;
+      let age = today.getFullYear() - birthYear;
+      if (
+        today.getMonth() < birthMonth ||
+        (today.getMonth() === birthMonth && today.getDate() < birthDay)
+      ) {
+        age--;
+      }
+      ageTag.textContent = `${age} Years Old`;
+    })();
+
+    // Smooth Scroll Reveal
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('show');
+            observer.unobserve(entry.target);
+            if (entry.target.querySelector('#songsList')) {
+              setTimeout(updateSongMarquees, 200);
+            }
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    function checkReveals() {
+      revealEls.forEach((el) => observer.observe(el));
+    }
+
+    // Dark / Light mode toggle
+    const toggleBtn = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const savedTheme = localStorage.getItem('theme');
+
+    if (savedTheme === 'dark') {
+      document.body.classList.add('dark');
+      themeIcon.className = 'fas fa-sun';
+    }
+
+    toggleBtn.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      const isDark = document.body.classList.contains('dark');
+      themeIcon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    });
+
+    // Typing greeting effect
+    const phrases = ['hello', 'kumusta!', 'welcome to my page'];
+    const typedEl = document.getElementById('typedText');
+    let phraseIdx = 0;
+    let charIdx = 0;
+    let deleting = false;
+
+    function typeLoop() {
+      const current = phrases[phraseIdx];
+      if (!deleting) {
+        typedEl.textContent = current.slice(0, ++charIdx);
+        if (charIdx === current.length) {
+          deleting = true;
+          setTimeout(typeLoop, 1500);
+          return;
+        }
+      } else {
+        typedEl.textContent = current.slice(0, --charIdx);
+        if (charIdx === 0) {
+          deleting = false;
+          phraseIdx = (phraseIdx + 1) % phrases.length;
+        }
+      }
+      setTimeout(typeLoop, deleting ? 70 : 120);
+    }
+    typeLoop();
+
+    // Time greeting
+    const hour = new Date().getHours();
+    const timeGreetEl = document.getElementById('timeGreeting');
+    if (hour < 12) {
+      timeGreetEl.textContent = 'Good morning 🌅';
+    } else if (hour < 18) {
+      timeGreetEl.textContent = 'Good afternoon ☀️';
+    } else {
+      timeGreetEl.textContent = 'Good evening 🌙';
+    }
+
+    // 1. GLOBAL LIVE VIEWS COUNTER
+    async function loadViews() {
+      const viewEl = document.getElementById('viewCount');
+      try {
+        const res = await fetch('https://abacus.jasoncameron.dev/hit/johnalpay-netlify-site/visits');
+        if (!res.ok) throw new Error('Network error');
+        const data = await res.json();
+
+        if (data && typeof data.value === 'number') {
+          viewEl.textContent = data.value.toLocaleString();
+        } else {
+          viewEl.textContent = 'Err';
+        }
+      } catch (err) {
+        console.error('Counter error:', err);
+        viewEl.textContent = 'Offline';
+      }
+    }
+    loadViews();
+
+    // 2. LIVE WEATHER & LOCATION
+    function getWeatherEmoji(code) {
+      if (code === 0) return '☀️ Clear';
+      if (code <= 3) return '⛅ Partly Cloudy';
+      if (code <= 48) return '🌫️ Foggy';
+      if (code <= 67) return '🌧️ Rainy';
+      if (code <= 77) return '❄️ Snowy';
+      if (code <= 82) return '🌦️ Showers';
+      return '⛈️ Thunderstorm';
+    }
+
+    async function fetchWeatherByCoords(lat, lon, fallbackCity = '') {
+      const weatherEl = document.getElementById('weatherStatus');
+      const locEl = document.getElementById('userLocation');
+
+      try {
+        const wRes = await fetch(
+          `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`
+        );
+        const wData = await wRes.json();
+
+        let city = fallbackCity;
+        try {
+          const gRes = await fetch(
+            `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=en`
+          );
+          const gData = await gRes.json();
+          city = gData.city || gData.locality || gData.principalSubdivision || fallbackCity || 'Unknown';
+        } catch {}
+
+        if (city) locEl.textContent = city;
+
+        if (wData && wData.current_weather) {
+          const temp = Math.round(wData.current_weather.temperature);
+          const condition = getWeatherEmoji(wData.current_weather.weathercode);
+          weatherEl.textContent = `${temp}°C • ${condition} • ${city}`;
+        } else {
+          weatherEl.textContent = 'Weather unavailable';
+        }
+      } catch {
+        weatherEl.textContent = 'Weather unavailable';
+      }
+    }
+
+    function initWeather() {
+      const weatherEl = document.getElementById('weatherStatus');
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            fetchWeatherByCoords(pos.coords.latitude, pos.coords.longitude);
+          },
+          () => {
+            weatherEl.textContent = 'Turn on location for live weather';
+          },
+          { timeout: 10000 }
+        );
+      } else {
+        weatherEl.textContent = 'Location not supported';
+      }
+    }
+    initWeather();
+
+    // 3. COPY ML ID BUTTON
+    const copyMlIdBtn = document.getElementById('copyMlIdBtn');
+    copyMlIdBtn.addEventListener('click', () => {
+      const mlId = '2012895248 (17145)';
+      navigator.clipboard.writeText(mlId).then(() => {
+        copyMlIdBtn.innerHTML = '<i class="fas fa-check"></i> ID Copied!';
+        setTimeout(() => {
+          copyMlIdBtn.innerHTML = '<i class="far fa-copy"></i> Copy ID';
+        }, 2000);
+      });
+    });
+
+    // 4. FAVORITE SONGS PLAYER + AUTO-SLIDE LONG TITLES
+    const audioEl = document.getElementById('sharedAudio');
+    const songCards = Array.from(document.querySelectorAll('.song-card'));
+    let activeCard = null;
+
+    function updateSongMarquees() {
+      songCards.forEach((card) => {
+        const meta = card.querySelector('.song-meta');
+        const line = card.querySelector('.song-line');
+        if (!meta || !line) return;
+
+        line.classList.remove('marquee');
+        const overflow = line.scrollWidth - meta.clientWidth;
+
+        if (overflow > 4) {
+          const duration = Math.max(5, Math.min(16, overflow / 18 + 4));
+          line.style.setProperty('--slide-distance', `${overflow + 8}px`);
+          line.style.setProperty('--slide-duration', `${duration}s`);
+          line.classList.add('marquee');
+        }
+      });
+    }
+
+    window.addEventListener('resize', updateSongMarquees);
+
+    function formatTime(sec) {
+      if (!Number.isFinite(sec) || sec < 0) return '0:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    function resetCardsUI(exceptCard = null) {
+      songCards.forEach((card) => {
+        if (card === exceptCard) return;
+        card.classList.remove('playing');
+        const icon = card.querySelector('.song-play-btn i');
+        if (icon) icon.className = 'fas fa-play';
+        const seek = card.querySelector('.song-seek');
+        if (seek) seek.value = 0;
+        const time = card.querySelector('.song-time');
+        if (time) time.textContent = '0:00';
+      });
+    }
+
+    songCards.forEach((card) => {
+      const btn = card.querySelector('.song-play-btn');
+      const seek = card.querySelector('.song-seek');
+      const src = card.dataset.src;
+
+      btn.addEventListener('click', () => {
+        const isSameCard = activeCard === card;
+
+        if (isSameCard && !audioEl.paused) {
+          audioEl.pause();
+          card.classList.remove('playing');
+          btn.querySelector('i').className = 'fas fa-play';
+          return;
+        }
+
+        if (!isSameCard) {
+          resetCardsUI(card);
+          activeCard = card;
+          audioEl.src = src;
+          audioEl.currentTime = 0;
+        }
+
+        audioEl.play().then(() => {
+          card.classList.add('playing');
+          btn.querySelector('i').className = 'fas fa-pause';
+        }).catch(() => {
+          const titleEl = card.querySelector('.song-title');
+          if (titleEl) {
+            titleEl.textContent = `Missing "${src}"`;
+            updateSongMarquees();
+          }
+        });
+      });
+
+      seek.addEventListener('input', () => {
+        if (activeCard === card && audioEl.duration) {
+          audioEl.currentTime = (Number(seek.value) / 100) * audioEl.duration;
+        }
+      });
+    });
+
+    audioEl.addEventListener('timeupdate', () => {
+      if (!activeCard || !audioEl.duration) return;
+      const pct = (audioEl.currentTime / audioEl.duration) * 100;
+      const seek = activeCard.querySelector('.song-seek');
+      const time = activeCard.querySelector('.song-time');
+      if (seek) seek.value = pct;
+      if (time) time.textContent = formatTime(audioEl.currentTime);
+    });
+
+    audioEl.addEventListener('ended', () => {
+      resetCardsUI(null);
+      activeCard = null;
+    });
+
+    // 5. GUESTBOOK / MESSAGE WALL (Persistent via localStorage)
+    const gbForm = document.getElementById('gbForm');
+    const gbName = document.getElementById('gbName');
+    const gbAnon = document.getElementById('gbAnon');
+    const gbMessage = document.getElementById('gbMessage');
+    const gbList = document.getElementById('gbList');
+    const GB_KEY = 'johnalpay_guestbook_messages_v1';
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function loadMessages() {
+      try {
+        const raw = localStorage.getItem(GB_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveMessages(msgs) {
+      try {
+        localStorage.setItem(GB_KEY, JSON.stringify(msgs));
+      } catch {}
+    }
+
+    function formatDateTime(ts) {
+      const d = new Date(ts);
+      return d.toLocaleString('en-PH', {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric',
+        hour: 'numeric',
+        minute: '2-digit',
+        hour12: true
+      });
+    }
+
+    function renderMessages() {
+      const msgs = loadMessages();
+      if (!msgs.length) {
+        gbList.innerHTML = '<div class="gb-empty">Wala pang message. Ikaw na ang mauna!</div>';
+        return;
+      }
+
+      gbList.innerHTML = msgs
+        .map(
+          (m) => `
+          <div class="gb-item">
+            <div class="gb-item-head">
+              <span class="gb-sender ${m.isAnon ? 'anon' : ''}">
+                <i class="fas ${m.isAnon ? 'fa-user-secret' : 'fa-user-circle'}"></i>
+                ${escapeHtml(m.name)}
+              </span>
+              <span class="gb-time">${escapeHtml(formatDateTime(m.timestamp))}</span>
+            </div>
+            <p class="gb-text">${escapeHtml(m.text)}</p>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    gbAnon.addEventListener('change', () => {
+      if (gbAnon.checked) {
+        gbName.value = '';
+        gbName.disabled = true;
+        gbName.placeholder = 'Sending as Anonymous';
+      } else {
+        gbName.disabled = false;
+        gbName.placeholder = 'Your name (e.g. John)';
+      }
+    });
+
+    gbForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = gbMessage.value.trim();
+      if (!text) return;
+
+      const isAnon = gbAnon.checked || !gbName.value.trim();
+      const name = isAnon ? 'Anonymous' : gbName.value.trim();
+
+      const msgs = loadMessages();
+      msgs.unshift({
+        name,
+        isAnon,
+        text,
+        timestamp: Date.now()
+      });
+
+      saveMessages(msgs);
+      renderMessages();
+
+      gbMessage.value = '';
+      if (!gbAnon.checked) gbName.value = '';
+    });
+
+    renderMessages();
+  </script>
+</body>
+</html>
