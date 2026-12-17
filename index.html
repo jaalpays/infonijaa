@@ -637,7 +637,7 @@
       transform: translateY(-1px);
     }
 
-    /* --- FAVORITE SONGS PLAYER (SCROLLABLE + AUTO-SLIDE LONG TITLES) --- */
+    /* --- FAVORITE SONGS PLAYER --- */
     .song-list {
       display: flex;
       flex-direction: column;
@@ -700,12 +700,8 @@
     }
 
     @keyframes slideSongTitle {
-      0%, 15% {
-        transform: translateX(0);
-      }
-      85%, 100% {
-        transform: translateX(calc(-1 * var(--slide-distance, 0px)));
-      }
+      0%, 15% { transform: translateX(0); }
+      85%, 100% { transform: translateX(calc(-1 * var(--slide-distance, 0px))); }
     }
 
     .song-sep {
@@ -768,7 +764,7 @@
       font-weight: 500;
     }
 
-    /* --- MY FAMILY (SINGLE CARD + SUBSECTIONS + SCROLLABLE BODY) --- */
+    /* --- MY FAMILY --- */
     .family-scroll-box {
       max-height: 360px;
       overflow-y: auto;
@@ -852,12 +848,12 @@
       color: var(--muted);
     }
 
-    /* --- GUESTBOOK / MESSAGE WALL --- */
+    /* --- COMPACT MINI-COMMENT THREAD (INSIDE ONE CONTAINER) --- */
     .gb-form {
       display: flex;
       flex-direction: column;
-      gap: 0.6rem;
-      margin-bottom: 1rem;
+      gap: 0.55rem;
+      margin-bottom: 0.85rem;
     }
 
     .gb-row {
@@ -872,9 +868,9 @@
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 0.65rem 0.8rem;
+      padding: 0.6rem 0.75rem;
       font-family: 'Inter', sans-serif;
-      font-size: 0.85rem;
+      font-size: 0.83rem;
       color: var(--text);
       outline: none;
       transition: border-color 0.2s ease, opacity 0.2s ease;
@@ -891,16 +887,17 @@
     }
 
     .gb-textarea {
-      min-height: 76px;
+      min-height: 64px;
+      max-height: 120px;
       resize: vertical;
-      line-height: 1.45;
+      line-height: 1.4;
     }
 
     .gb-anon-label {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
-      font-size: 0.78rem;
+      gap: 0.35rem;
+      font-size: 0.76rem;
       font-weight: 600;
       color: var(--muted);
       white-space: nowrap;
@@ -910,20 +907,20 @@
 
     .gb-anon-label input {
       accent-color: var(--accent);
-      width: 15px;
-      height: 15px;
+      width: 14px;
+      height: 14px;
       cursor: pointer;
     }
 
     .gb-submit-btn {
       width: 100%;
-      padding: 0.65rem 1rem;
+      padding: 0.6rem 0.9rem;
       border: none;
       border-radius: 10px;
       background: var(--accent);
       color: #ffffff;
       font-family: 'Inter', sans-serif;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
@@ -938,58 +935,60 @@
       transform: translateY(-1px);
     }
 
-    .gb-list {
+    .gb-thread-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.55rem 0.7rem;
+      max-height: 235px;
+      overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 0.6rem;
-      max-height: 290px;
-      overflow-y: auto;
-      padding-right: 0.25rem;
+      gap: 0.5rem;
       scrollbar-width: thin;
       scrollbar-color: var(--border) transparent;
     }
 
-    .gb-list::-webkit-scrollbar {
-      width: 5px;
+    .gb-thread-box::-webkit-scrollbar {
+      width: 4px;
     }
 
-    .gb-list::-webkit-scrollbar-thumb {
+    .gb-thread-box::-webkit-scrollbar-thumb {
       background: var(--border);
       border-radius: 999px;
     }
 
     .gb-empty {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--muted);
       text-align: center;
-      padding: 1rem 0.5rem;
-      background: var(--bg);
-      border: 1px dashed var(--border);
-      border-radius: 12px;
+      padding: 1.1rem 0.5rem;
     }
 
-    .gb-item {
-      background: var(--bg);
+    .gb-comment {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      padding: 0.5rem 0.65rem;
+      border-radius: 10px;
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 0.72rem 0.85rem;
     }
 
-    .gb-item-head {
+    .gb-comment-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.5rem;
-      margin-bottom: 0.3rem;
+      gap: 0.45rem;
     }
 
     .gb-sender {
-      font-size: 0.82rem;
+      font-size: 0.76rem;
       font-weight: 700;
       color: var(--text);
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
+      gap: 0.3rem;
     }
 
     .gb-sender.anon {
@@ -997,17 +996,24 @@
     }
 
     .gb-time {
-      font-size: 0.68rem;
+      font-size: 0.65rem;
       color: var(--muted);
       white-space: nowrap;
     }
 
     .gb-text {
-      font-size: 0.82rem;
-      line-height: 1.48;
+      font-size: 0.79rem;
+      line-height: 1.4;
       color: var(--text);
       white-space: pre-wrap;
       word-break: break-word;
+    }
+
+    .gb-status-hint {
+      margin-top: 0.45rem;
+      font-size: 0.68rem;
+      color: var(--muted);
+      text-align: right;
     }
 
     .footer-note {
@@ -1093,7 +1099,7 @@
       <a href="https://example.com" target="_blank" rel="noopener noreferrer">https://example.com</a>
     </div>
 
-    <!-- Quick Icon Row (Synced with your actual usernames) -->
+    <!-- Quick Icon Row -->
     <div class="quick-socials" aria-label="Quick social links">
       <a href="https://facebook.com/howaawaaw" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
         <i class="fab fa-facebook-f"></i>
@@ -1254,8 +1260,6 @@
             <span class="song-time">0:00</span>
           </div>
         </div>
-
-        <!-- Kapag magdadagdag ka pa ng kanta, i-copy mo lang yung buong <div class="song-card">...</div> sa taas. Kapag 3 o higit pa, magiging scrollable na siya! -->
       </div>
       <p class="song-note">KANTAHIN MO PARA SA'KIN</p>
     </section>
@@ -1265,7 +1269,6 @@
       <div class="section-title"><i class="fas fa-heart" style="margin-right:0.35rem; color:#ef4444;"></i> MY FAMILY</div>
 
       <div class="family-scroll-box">
-        <!-- Sub-section 1: My Parents -->
         <div class="family-group-title"><i class="fas fa-user-shield"></i> My Parents</div>
         <div class="family-list">
           <div class="family-item">
@@ -1289,7 +1292,6 @@
           </div>
         </div>
 
-        <!-- Sub-section 2: My Siblings -->
         <div class="family-group-title siblings-title"><i class="fas fa-users"></i> My Siblings</div>
         <div class="family-list">
           <div class="family-item">
@@ -1301,31 +1303,30 @@
               Panganay namin tong kapatid, napakasipag nitong ate ko na 'to, siya nagpapa-aral saming mga magkakapatid, sinusuportahan niya kami sa mga pangarap namin, kaya mahal na mahal ko 'tong ate ko na 'to.
             </p>
           </div>
-
-          <!-- Magdagdag pa ng kapatid sa pamamagitan ng pag-copy ng <div class="family-item">...</div> sa taas -->
         </div>
       </div>
     </section>
 
-    <!-- GUESTBOOK / MESSAGE WALL (Pinakababa) -->
+    <!-- MESSAGE WALL / MINI COMMENTS -->
     <section class="section-card reveal">
-      <div class="section-title"><i class="fas fa-comments" style="margin-right:0.35rem;"></i> Message Wall / Guestbook</div>
+      <div class="section-title"><i class="fas fa-comments" style="margin-right:0.35rem;"></i> Message Wall</div>
 
       <form class="gb-form" id="gbForm">
         <div class="gb-row">
-          <input class="gb-input" id="gbName" type="text" maxlength="40" placeholder="Your name (e.g. John)" />
+          <input class="gb-input" id="gbName" type="text" maxlength="40" placeholder="Your name" />
           <label class="gb-anon-label" title="Hide your name">
             <input type="checkbox" id="gbAnon" />
             Anonymous
           </label>
         </div>
-        <textarea class="gb-textarea" id="gbMessage" maxlength="300" placeholder="Mag-iwan ka ng message o comment dito..." required></textarea>
+        <textarea class="gb-textarea" id="gbMessage" maxlength="300" placeholder="Write a short message or comment..." required></textarea>
         <button class="gb-submit-btn" type="submit">
-          <i class="fas fa-paper-plane"></i> Send Message
+          <i class="fas fa-paper-plane"></i> Post Comment
         </button>
       </form>
 
-      <div class="gb-list" id="gbList"></div>
+      <div class="gb-thread-box" id="gbList"></div>
+      <div class="gb-status-hint" id="gbSyncStatus">Connecting...</div>
     </section>
 
     <p class="footer-note reveal">© 2026 John Albert P. Alpay</p>
@@ -1412,7 +1413,7 @@
       if (!ageTag) return;
       const today = new Date();
       const birthYear = 2010;
-      const birthMonth = 8; // September (0-indexed)
+      const birthMonth = 8;
       const birthDay = 4;
       let age = today.getFullYear() - birthYear;
       if (
@@ -1694,13 +1695,17 @@
       activeCard = null;
     });
 
-    // 5. GUESTBOOK / MESSAGE WALL (Persistent via localStorage)
+    // 5. LIVE MESSAGE WALL (Firebase Realtime Database + localStorage fallback)
+    const FIREBASE_DB_URL = 'https://infonija-wall-default-rtdb.asia-southeast1.firebasedatabase.app';
+    const GB_PATH = '/message_wall.json';
+    const GB_LOCAL_KEY = 'jaalpays_message_wall_cache_v1';
+
     const gbForm = document.getElementById('gbForm');
     const gbName = document.getElementById('gbName');
     const gbAnon = document.getElementById('gbAnon');
     const gbMessage = document.getElementById('gbMessage');
     const gbList = document.getElementById('gbList');
-    const GB_KEY = 'johnalpay_guestbook_messages_v1';
+    const gbSyncStatus = document.getElementById('gbSyncStatus');
 
     function escapeHtml(str) {
       const div = document.createElement('div');
@@ -1708,45 +1713,43 @@
       return div.innerHTML;
     }
 
-    function loadMessages() {
+    function loadCachedMessages() {
       try {
-        const raw = localStorage.getItem(GB_KEY);
+        const raw = localStorage.getItem(GB_LOCAL_KEY);
         return raw ? JSON.parse(raw) : [];
       } catch {
         return [];
       }
     }
 
-    function saveMessages(msgs) {
+    function saveCachedMessages(msgs) {
       try {
-        localStorage.setItem(GB_KEY, JSON.stringify(msgs));
+        localStorage.setItem(GB_LOCAL_KEY, JSON.stringify(msgs));
       } catch {}
     }
 
     function formatDateTime(ts) {
       const d = new Date(ts);
-      return d.toLocaleString('en-PH', {
+      return d.toLocaleString('en-US', {
         month: 'short',
         day: 'numeric',
-        year: 'numeric',
         hour: 'numeric',
         minute: '2-digit',
         hour12: true
       });
     }
 
-    function renderMessages() {
-      const msgs = loadMessages();
-      if (!msgs.length) {
-        gbList.innerHTML = '<div class="gb-empty">Wala pang message. Ikaw na ang mauna!</div>';
+    function renderComments(msgs) {
+      if (!msgs || !msgs.length) {
+        gbList.innerHTML = '<div class="gb-empty">No comments yet. Leave a short note!</div>';
         return;
       }
 
       gbList.innerHTML = msgs
         .map(
           (m) => `
-          <div class="gb-item">
-            <div class="gb-item-head">
+          <div class="gb-comment">
+            <div class="gb-comment-top">
               <span class="gb-sender ${m.isAnon ? 'anon' : ''}">
                 <i class="fas ${m.isAnon ? 'fa-user-secret' : 'fa-user-circle'}"></i>
                 ${escapeHtml(m.name)}
@@ -1760,18 +1763,68 @@
         .join('');
     }
 
+    async function fetchLiveComments() {
+      if (!FIREBASE_DB_URL) {
+        gbSyncStatus.textContent = 'Browser-only mode (add Firebase URL for live sync)';
+        renderComments(loadCachedMessages());
+        return;
+      }
+
+      try {
+        const baseUrl = FIREBASE_DB_URL.replace(/\/+$/, '');
+        const res = await fetch(`${baseUrl}${GB_PATH}`);
+        if (!res.ok) throw new Error('Failed to fetch comments');
+        const data = await res.json();
+
+        const list = data
+          ? Object.values(data).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0))
+          : [];
+
+        saveCachedMessages(list);
+        renderComments(list);
+        gbSyncStatus.textContent = 'Live synced';
+      } catch (err) {
+        console.error('Live comments load error:', err);
+        renderComments(loadCachedMessages());
+        gbSyncStatus.textContent = 'Showing cached comments';
+      }
+    }
+
+    async function postLiveComment(entry) {
+      const cached = loadCachedMessages();
+      cached.unshift(entry);
+      saveCachedMessages(cached);
+      renderComments(cached);
+
+      if (!FIREBASE_DB_URL) return;
+
+      try {
+        const baseUrl = FIREBASE_DB_URL.replace(/\/+$/, '');
+        const res = await fetch(`${baseUrl}${GB_PATH}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(entry)
+        });
+        if (!res.ok) throw new Error('Failed to post comment');
+        await fetchLiveComments();
+      } catch (err) {
+        console.error('Live comment post error:', err);
+        gbSyncStatus.textContent = 'Saved locally (check Firebase URL/rules)';
+      }
+    }
+
     gbAnon.addEventListener('change', () => {
       if (gbAnon.checked) {
         gbName.value = '';
         gbName.disabled = true;
-        gbName.placeholder = 'Sending as Anonymous';
+        gbName.placeholder = 'Posting as Anonymous';
       } else {
         gbName.disabled = false;
-        gbName.placeholder = 'Your name (e.g. John)';
+        gbName.placeholder = 'Your name';
       }
     });
 
-    gbForm.addEventListener('submit', (e) => {
+    gbForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const text = gbMessage.value.trim();
       if (!text) return;
@@ -1779,22 +1832,23 @@
       const isAnon = gbAnon.checked || !gbName.value.trim();
       const name = isAnon ? 'Anonymous' : gbName.value.trim();
 
-      const msgs = loadMessages();
-      msgs.unshift({
+      const entry = {
         name,
         isAnon,
         text,
         timestamp: Date.now()
-      });
-
-      saveMessages(msgs);
-      renderMessages();
+      };
 
       gbMessage.value = '';
       if (!gbAnon.checked) gbName.value = '';
+
+      await postLiveComment(entry);
     });
 
-    renderMessages();
+    fetchLiveComments();
+    if (FIREBASE_DB_URL) {
+      setInterval(fetchLiveComments, 8000);
+    }
   </script>
 </body>
 </html>
