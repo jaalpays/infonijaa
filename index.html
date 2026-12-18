@@ -1320,9 +1320,9 @@
         <div class="stat-value">09-04-2010</div>
       </div>
       <div>
-        <button class="like-btn" id="likeBtn" type="button" title="Tap to like" aria-pressed="false">
+        <button class="like-btn" id="likeBtn" type="button" title="Tap to like or unlike" aria-pressed="false">
           <div class="stat-label"><i class="fa-regular fa-heart" id="likeIcon"></i> Likes</div>
-          <div class="stat-value" id="likeCount">+100M</div>
+          <div class="stat-value" id="likeCount">0</div>
         </button>
       </div>
       <div>
@@ -1339,7 +1339,7 @@
 
     <div class="website-box">
       <span class="label">website:</span>
-      <a href="https://example.com" target="_blank" rel="noopener noreferrer">https://example.com</a>
+      <a href="https://jaalpays.github.io/infonijaa/" target="_blank" rel="noopener noreferrer">https://jaalpays.github.io/infonijaa/</a>
     </div>
 
     <!-- Quick Icon Row -->
@@ -1945,20 +1945,18 @@
       timeGreetEl.textContent = 'Good evening 🌙';
     }
 
-    // 1A. GLOBAL LIVE LIKES COUNTER (+100M base + Firebase live likes)
+    // 1A. GLOBAL LIVE LIKES COUNTER (One Like / Unlike Toggle per visitor, exact count only)
     const likeBtn = document.getElementById('likeBtn');
     const likeIcon = document.getElementById('likeIcon');
     const likeCountEl = document.getElementById('likeCount');
-    const LIKE_CACHE_KEY = 'jaalpays_site_likes_v1';
-    const LIKED_FLAG_KEY = 'jaalpays_user_liked_v1';
-    let currentExtraLikes = 0;
+    const LIKE_CACHE_KEY = 'jaalpays_site_likes_v2';
+    const LIKED_FLAG_KEY = 'jaalpays_user_liked_v2';
+    let currentLikes = 0;
     let isLiking = false;
 
-    function renderLikesDisplay(extraLikes) {
-      currentExtraLikes = Math.max(0, Number(extraLikes) || 0);
-      likeCountEl.textContent = currentExtraLikes > 0
-        ? `+100M + ${currentExtraLikes.toLocaleString()}`
-        : '+100M';
+    function renderLikesDisplay(count) {
+      currentLikes = Math.max(0, Number(count) || 0);
+      likeCountEl.textContent = currentLikes.toLocaleString();
       const userLiked = localStorage.getItem(LIKED_FLAG_KEY) === '1';
       likeBtn.classList.toggle('liked', userLiked);
       likeBtn.setAttribute('aria-pressed', userLiked ? 'true' : 'false');
@@ -1975,7 +1973,7 @@
         const res = await fetch(`${baseUrl}/site_likes.json`);
         if (!res.ok) throw new Error('Likes fetch error');
         const val = await res.json();
-        const remoteCount = typeof val === 'number' ? val : 0;
+        const remoteCount = typeof val === 'number' ? Math.max(0, val) : 0;
         localStorage.setItem(LIKE_CACHE_KEY, String(remoteCount));
         renderLikesDisplay(remoteCount);
       } catch (err) {
@@ -1987,8 +1985,11 @@
       if (isLiking) return;
       isLiking = true;
 
-      const nextCount = currentExtraLikes + 1;
-      localStorage.setItem(LIKED_FLAG_KEY, '1');
+      const alreadyLiked = localStorage.getItem(LIKED_FLAG_KEY) === '1';
+      const nextLiked = !alreadyLiked;
+      const nextCount = Math.max(0, currentLikes + (nextLiked ? 1 : -1));
+
+      localStorage.setItem(LIKED_FLAG_KEY, nextLiked ? '1' : '0');
       localStorage.setItem(LIKE_CACHE_KEY, String(nextCount));
       renderLikesDisplay(nextCount);
 
