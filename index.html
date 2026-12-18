@@ -306,6 +306,52 @@
       transform: scale(1.08);
     }
 
+    /* --- FLOATING "MESSAGE ME" BUTTON (BOTTOM RIGHT) --- */
+    .floating-msg-btn {
+      position: fixed;
+      right: 1.15rem;
+      bottom: 1.35rem;
+      z-index: 25;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      padding: 0.68rem 1.05rem;
+      background: linear-gradient(135deg, var(--accent), #6366f1);
+      color: #ffffff;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.48rem;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(37, 99, 235, 0.32);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(18px) scale(0.92);
+      transition:
+        opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0.55s ease,
+        box-shadow 0.2s ease;
+    }
+
+    .floating-msg-btn.show {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    .floating-msg-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 14px 30px rgba(37, 99, 235, 0.4);
+    }
+
+    .floating-msg-btn:active {
+      transform: translateY(0) scale(0.96);
+    }
+
     /* --- MAIN CONTAINER --- */
     .container {
       width: 100%;
@@ -670,6 +716,7 @@
       padding: 1.15rem;
       text-align: left;
       margin-bottom: 1rem;
+      scroll-margin-top: 4.5rem;
     }
 
     .section-title {
@@ -1279,6 +1326,12 @@
     </div>
   </div>
 
+  <!-- FLOATING "MESSAGE ME" BUTTON -->
+  <button class="floating-msg-btn" id="floatingMsgBtn" type="button" aria-label="Go to Message Wall">
+    <i class="fas fa-comment-dots"></i>
+    <span>Message me</span>
+  </button>
+
   <!-- PROFILE & ML IMAGE VIEWER / LIGHTBOX -->
   <div class="media-viewer" id="mediaViewer" role="dialog" aria-modal="true" aria-label="Image preview">
     <div class="viewer-stage">
@@ -1593,7 +1646,7 @@
     </section>
 
     <!-- MESSAGE WALL / MINI COMMENTS -->
-    <section class="section-card reveal">
+    <section class="section-card reveal" id="messageWallSection">
       <div class="section-title"><i class="fas fa-comments" style="margin-right:0.35rem;"></i> Message Wall</div>
 
       <form class="gb-form" id="gbForm">
@@ -1741,6 +1794,7 @@
       introOverlay.classList.add('hide');
       document.body.classList.add('opened');
       playRandomSong(false);
+      startFloatingMsgCycle();
       setTimeout(() => {
         checkReveals();
         updateSongMarquees();
@@ -1750,6 +1804,63 @@
     introOverlay.addEventListener('click', openPortfolio);
     introOverlay.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') openPortfolio();
+    });
+
+    // Floating "Message me" button: smooth show (5s) -> hide (10s) -> repeat
+    const floatingMsgBtn = document.getElementById('floatingMsgBtn');
+    const messageWallSection = document.getElementById('messageWallSection');
+    let msgCycleTimer = null;
+    let isNearMessageWall = false;
+
+    const wallObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          isNearMessageWall = entry.isIntersecting;
+          if (isNearMessageWall) {
+            floatingMsgBtn.classList.remove('show');
+          }
+        });
+      },
+      { threshold: 0.25 }
+    );
+    if (messageWallSection) {
+      wallObserver.observe(messageWallSection);
+    }
+
+    function runFloatingMsgCycle() {
+      if (msgCycleTimer) clearTimeout(msgCycleTimer);
+
+      if (!document.body.classList.contains('opened') || isNearMessageWall) {
+        floatingMsgBtn.classList.remove('show');
+        msgCycleTimer = setTimeout(runFloatingMsgCycle, 10000);
+        return;
+      }
+
+      // Show smoothly for 5 seconds
+      floatingMsgBtn.classList.add('show');
+      msgCycleTimer = setTimeout(() => {
+        // Hide smoothly for 10 seconds, then repeat
+        floatingMsgBtn.classList.remove('show');
+        msgCycleTimer = setTimeout(runFloatingMsgCycle, 10000);
+      }, 5000);
+    }
+
+    function startFloatingMsgCycle() {
+      if (msgCycleTimer) clearTimeout(msgCycleTimer);
+      msgCycleTimer = setTimeout(runFloatingMsgCycle, 1500);
+    }
+
+    floatingMsgBtn.addEventListener('click', () => {
+      floatingMsgBtn.classList.remove('show');
+      if (messageWallSection) {
+        messageWallSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setTimeout(() => {
+          const msgInput = document.getElementById('gbMessage');
+          if (msgInput) msgInput.focus({ preventScroll: true });
+        }, 650);
+      }
+      if (msgCycleTimer) clearTimeout(msgCycleTimer);
+      msgCycleTimer = setTimeout(runFloatingMsgCycle, 10000);
     });
 
     // Floating player interactions
