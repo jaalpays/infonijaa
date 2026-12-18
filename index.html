@@ -418,11 +418,19 @@
       background: linear-gradient(135deg, var(--accent), #818cf8);
       box-shadow: 0 10px 28px rgba(37, 99, 235, 0.16);
       cursor: pointer;
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+      animation: profileFloat 9s ease-in-out infinite;
+      will-change: transform;
+      transition: box-shadow 0.3s ease;
+    }
+
+    @keyframes profileFloat {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(-0.5deg); }
+      50% { transform: translate3d(0, -3.5px, 0) rotate(0.6deg); }
     }
 
     .avatar-wrap:hover {
-      transform: scale(1.04);
+      animation-play-state: paused;
+      transform: translate3d(0, -3.5px, 0) scale(1.03);
       box-shadow: 0 14px 34px rgba(37, 99, 235, 0.25);
     }
 
@@ -552,8 +560,26 @@
     }
 
     .verified {
-      color: #1d9bf0;
-      font-size: 1.2rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.35rem;
+      height: 1.35rem;
+      color: #1877f2;
+      flex-shrink: 0;
+      animation: badgeFloat 7.5s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    .verified svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    @keyframes badgeFloat {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(-1deg); }
+      50% { transform: translate3d(0.6px, -1.5px, 0) rotate(1.2deg); }
     }
 
     .script-greeting {
@@ -1359,7 +1385,18 @@
 
     <div class="name-row">
       <h1>John Albert P. Alpay</h1>
-      <i class="fas fa-circle-check verified" title="Verified"></i>
+      <span class="verified" title="Verified" aria-label="Verified">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            fill="currentColor"
+            d="M22.25 12c0-1.43-.79-2.67-1.94-3.33.24-1.3-.18-2.67-1.18-3.67s-2.37-1.42-3.67-1.18C14.67 2.79 13.43 2 12 2s-2.67.79-3.33 1.94c-1.3-.24-2.67.18-3.67 1.18s-1.42 2.37-1.18 3.67C2.79 9.33 2 10.57 2 12s.79 2.67 1.94 3.33c-.24 1.3.18 2.67 1.18 3.67s2.37 1.42 3.67 1.18C9.33 21.21 10.57 22 12 22s2.67-.79 3.33-1.94c1.3.24 2.67-.18 3.67-1.18s1.42-2.37 1.18-3.67C21.46 14.67 22.25 13.43 22.25 12Z"
+          />
+          <path
+            fill="#ffffff"
+            d="M10.45 15.65 7.3 12.5l1.4-1.4 1.75 1.75 4.85-4.85 1.4 1.4-6.25 6.25Z"
+          />
+        </svg>
+      </span>
     </div>
 
     <div class="script-greeting">
@@ -1587,6 +1624,26 @@
                 <span class="song-artist">RAPROJECT SIX</span>
                 <span class="song-sep">•</span>
                 <span class="song-title">Alabang</span>
+              </div>
+            </div>
+            <button class="song-play-btn" type="button" aria-label="Play or pause Song">
+              <i class="fas fa-play"></i>
+            </button>
+          </div>
+          <div class="song-progress-wrap">
+            <input class="song-seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek Song" />
+            <span class="song-time">0:00</span>
+          </div>
+        </div>
+
+        <div class="song-card" data-src="song3.mp3" data-cover="cover-song5.jpg">
+          <div class="song-top">
+            <img class="song-cover" src="cover-song3.jpg" alt="The Only Exeption cover" onerror="this.src='profile.jpg'" />
+            <div class="song-meta">
+              <div class="song-line">
+                <span class="song-artist">Paramore</span>
+                <span class="song-sep">•</span>
+                <span class="song-title">The Only Exeption</span>
               </div>
             </div>
             <button class="song-play-btn" type="button" aria-label="Play or pause Song">
@@ -1836,10 +1893,8 @@
         return;
       }
 
-      // Show smoothly for 5 seconds
       floatingMsgBtn.classList.add('show');
       msgCycleTimer = setTimeout(() => {
-        // Hide smoothly for 10 seconds, then repeat
         floatingMsgBtn.classList.remove('show');
         msgCycleTimer = setTimeout(runFloatingMsgCycle, 10000);
       }, 5000);
@@ -2436,4 +2491,4 @@
     }
   </script>
 </body>
-</html>
+  </html>
