@@ -447,7 +447,7 @@
       display: block;
     }
 
-    /* --- IMAGE & PROFILE LIGHTBOX / VIEWER --- */
+    /* --- IMAGE & PROFILE VIDEO LIGHTBOX / VIEWER --- */
     .media-viewer {
       position: fixed;
       inset: 0;
@@ -487,6 +487,7 @@
     }
 
     .viewer-frame {
+      position: relative;
       width: 240px;
       height: 240px;
       border-radius: 50%;
@@ -497,13 +498,41 @@
       animation: slowDrift 7.5s ease-in-out infinite;
     }
 
-    .viewer-frame img {
+    .viewer-media-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background: var(--card);
+    }
+
+    .viewer-frame img,
+    .viewer-frame video {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       border-radius: 50%;
       object-fit: cover;
       background: var(--card);
       display: block;
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .viewer-frame img {
+      opacity: 1;
+      z-index: 1;
+    }
+
+    .viewer-frame video {
+      opacity: 0;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .media-viewer.video-playing .viewer-frame video {
+      opacity: 1;
     }
 
     .media-viewer.rect-mode .viewer-frame {
@@ -514,12 +543,21 @@
       padding: 4px;
     }
 
+    .media-viewer.rect-mode .viewer-media-inner {
+      border-radius: 14px;
+    }
+
     .media-viewer.rect-mode .viewer-frame img {
+      position: relative;
       width: 100%;
       height: auto;
       max-height: calc(70vh - 8px);
       border-radius: 14px;
       object-fit: contain;
+    }
+
+    .media-viewer.rect-mode .viewer-frame video {
+      display: none;
     }
 
     @keyframes slowDrift {
@@ -1358,11 +1396,14 @@
     <span>Message me</span>
   </button>
 
-  <!-- PROFILE & ML IMAGE VIEWER / LIGHTBOX -->
+  <!-- PROFILE & ML IMAGE/VIDEO VIEWER / LIGHTBOX -->
   <div class="media-viewer" id="mediaViewer" role="dialog" aria-modal="true" aria-label="Image preview">
     <div class="viewer-stage">
       <div class="viewer-frame">
-        <img id="viewerImg" src="profile.jpg" alt="Preview" />
+        <div class="viewer-media-inner">
+          <img id="viewerImg" src="profile.jpg" alt="Preview" />
+          <video id="viewerVideo" src="profile-video.mp4" muted playsinline preload="auto"></video>
+        </div>
       </div>
       <div class="viewer-caption" id="viewerCaption">John Albert P. Alpay</div>
       <div class="viewer-sub">tap anywhere or press back to close</div>
@@ -1638,12 +1679,12 @@
 
         <div class="song-card" data-src="song5.mp3" data-cover="cover-song5.jpg">
           <div class="song-top">
-            <img class="song-cover" src="cover-song5.jpg" alt="The Only Exeption cover" onerror="this.src='profile.jpg'" />
+            <img class="song-cover" src="cover-song5.jpg" alt="The Only Exception cover" onerror="this.src='profile.jpg'" />
             <div class="song-meta">
               <div class="song-line">
                 <span class="song-artist">Paramore</span>
                 <span class="song-sep">•</span>
-                <span class="song-title">The Only Exeption</span>
+                <span class="song-title">The Only Exception</span>
               </div>
             </div>
             <button class="song-play-btn" type="button" aria-label="Play or pause Song">
@@ -1961,27 +2002,59 @@
       }
     });
 
-    // 0B. PROFILE & ML IMAGE VIEWER
+    // 0B. PROFILE VIDEO-TO-PHOTO & ML IMAGE VIEWER
     const openProfileBtn = document.getElementById('openProfileBtn');
     const openMlBtn = document.getElementById('openMlBtn');
     const mlImgEl = document.getElementById('mlImgEl');
     const mediaViewer = document.getElementById('mediaViewer');
     const viewerImg = document.getElementById('viewerImg');
+    const viewerVideo = document.getElementById('viewerVideo');
     const viewerCaption = document.getElementById('viewerCaption');
     let viewerOpenFromHistory = false;
 
-    function openMediaViewer({ src, caption, isRect = false }) {
+    function resetViewerVideo() {
+      mediaViewer.classList.remove('video-playing');
+      viewerVideo.pause();
+      try {
+        viewerVideo.currentTime = 0;
+      } catch {}
+    }
+
+    viewerVideo.addEventListener('ended', () => {
+      // Smoothly fade video out back to profile.jpg when done
+      mediaViewer.classList.remove('video-playing');
+    });
+
+    viewerVideo.addEventListener('error', () => {
+      // If profile-video.mp4 is missing/unplayable, stay on profile.jpg
+      mediaViewer.classList.remove('video-playing');
+    });
+
+    function openMediaViewer({ src, caption, isRect = false, playVideo = false }) {
       if (mediaViewer.classList.contains('active')) return;
       viewerImg.src = src;
       viewerImg.alt = caption;
       viewerCaption.textContent = caption;
       mediaViewer.classList.toggle('rect-mode', isRect);
+      resetViewerVideo();
       mediaViewer.classList.add('active');
       history.pushState({ mediaViewerOpen: true }, '');
+
+      if (playVideo && !isRect) {
+        setTimeout(() => {
+          if (!mediaViewer.classList.contains('active')) return;
+          viewerVideo.play().then(() => {
+            mediaViewer.classList.add('video-playing');
+          }).catch(() => {
+            mediaViewer.classList.remove('video-playing');
+          });
+        }, 120);
+      }
     }
 
     function closeMediaViewer(fromPopstate = false) {
       if (!mediaViewer.classList.contains('active')) return;
+      resetViewerVideo();
       mediaViewer.classList.remove('active');
       if (!fromPopstate && history.state && history.state.mediaViewerOpen) {
         viewerOpenFromHistory = true;
@@ -1993,7 +2066,8 @@
       openMediaViewer({
         src: 'profile.jpg',
         caption: 'John Albert P. Alpay',
-        isRect: false
+        isRect: false,
+        playVideo: true
       });
     });
 
@@ -2001,7 +2075,8 @@
       openMediaViewer({
         src: mlImgEl.currentSrc || 'ml-profile.jpg',
         caption: 'fɪᴢᴇᴏɴ๋࣭ • 2012895248 (17145)',
-        isRect: true
+        isRect: true,
+        playVideo: false
       });
     });
 
@@ -2491,4 +2566,4 @@
     }
   </script>
 </body>
-  </html>
+</html>
