@@ -163,10 +163,10 @@
     }
 
     .floating-player.expanded {
-      width: min(305px, calc(100vw - 5.2rem));
-      height: 62px;
+      width: min(318px, calc(100vw - 5.2rem));
+      height: 64px;
       border-radius: 18px;
-      padding: 0 0.7rem 0 0.45rem;
+      padding: 0 0.7rem 0 0.48rem;
       border-color: var(--accent);
     }
 
@@ -191,7 +191,30 @@
     }
 
     .floating-player.expanded .fp-disc-btn {
+      display: none;
+    }
+
+    .fp-cover-wrap {
+      display: none;
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      overflow: hidden;
+      flex-shrink: 0;
       margin-right: 0.65rem;
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .floating-player.expanded .fp-cover-wrap {
+      display: block;
+    }
+
+    .fp-cover {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .fp-body {
@@ -526,6 +549,32 @@
       margin-bottom: 0.2rem;
     }
 
+    .like-btn {
+      width: 100%;
+      border: 1px solid transparent;
+      background: transparent;
+      color: inherit;
+      font-family: inherit;
+      cursor: pointer;
+      border-radius: 10px;
+      padding: 0.1rem 0.15rem;
+      transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .like-btn:hover {
+      background: var(--accent-soft);
+      border-color: var(--border);
+    }
+
+    .like-btn:active {
+      transform: scale(0.95);
+    }
+
+    .like-btn.liked .stat-label {
+      color: #ef4444;
+      font-weight: 600;
+    }
+
     .eye-icon {
       display: inline-flex;
       align-items: center;
@@ -834,6 +883,17 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
+    }
+
+    .song-cover {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: var(--card);
+      display: block;
     }
 
     .song-meta {
@@ -1199,6 +1259,9 @@
     <button class="fp-disc-btn" id="fpDiscBtn" type="button" title="Now playing">
       <i class="fas fa-music"></i>
     </button>
+    <div class="fp-cover-wrap" id="fpCoverWrap">
+      <img class="fp-cover" id="fpCover" src="profile.jpg" alt="Song cover" onerror="this.src='profile.jpg'" />
+    </div>
     <div class="fp-body" id="fpBody">
       <div class="fp-title" id="fpTitle">Not Playing</div>
       <div class="fp-artist" id="fpArtist">Tap to play</div>
@@ -1257,8 +1320,10 @@
         <div class="stat-value">09-04-2010</div>
       </div>
       <div>
-        <div class="stat-label">Likes</div>
-        <div class="stat-value">+100M</div>
+        <button class="like-btn" id="likeBtn" type="button" title="Tap to like" aria-pressed="false">
+          <div class="stat-label"><i class="fa-regular fa-heart" id="likeIcon"></i> Likes</div>
+          <div class="stat-value" id="likeCount">+100M</div>
+        </button>
       </div>
       <div>
         <div class="stat-label">Location</div>
@@ -1401,8 +1466,9 @@
     <section class="section-card reveal">
       <div class="section-title"><i class="fas fa-music" style="margin-right:0.35rem;"></i> Favorite Songs</div>
       <div class="song-list" id="songsList">
-        <div class="song-card" data-src="song1.mp3">
+        <div class="song-card" data-src="song1.mp3" data-cover="cover-song1.jpg">
           <div class="song-top">
+            <img class="song-cover" src="cover-song1.jpg" alt="YK cover" onerror="this.src='profile.jpg'" />
             <div class="song-meta">
               <div class="song-line">
                 <span class="song-artist">Cean Jr.</span>
@@ -1420,8 +1486,9 @@
           </div>
         </div>
 
-        <div class="song-card" data-src="song2.mp3">
+        <div class="song-card" data-src="song2.mp3" data-cover="cover-song2.jpg">
           <div class="song-top">
+            <img class="song-cover" src="cover-song2.jpg" alt="MYSB cover" onerror="this.src='profile.jpg'" />
             <div class="song-meta">
               <div class="song-line">
                 <span class="song-artist">Skusta Clee</span>
@@ -1439,8 +1506,9 @@
           </div>
         </div>
 
-        <div class="song-card" data-src="song3.mp3">
+        <div class="song-card" data-src="song3.mp3" data-cover="cover-song3.jpg">
           <div class="song-top">
+            <img class="song-cover" src="cover-song3.jpg" alt="TORPE cover" onerror="this.src='profile.jpg'" />
             <div class="song-meta">
               <div class="song-line">
                 <span class="song-artist">JAO</span>
@@ -1458,11 +1526,12 @@
           </div>
         </div>
 
-       <div class="song-card" data-src="song4.mp3">
+        <div class="song-card" data-src="song4.mp3" data-cover="cover-song4.jpg">
           <div class="song-top">
+            <img class="song-cover" src="cover-song4.jpg" alt="Alabang cover" onerror="this.src='profile.jpg'" />
             <div class="song-meta">
               <div class="song-line">
-                <span class="song-artist"> RAPROJECT SIX</span>
+                <span class="song-artist">RAPROJECT SIX</span>
                 <span class="song-sep">•</span>
                 <span class="song-title">Alabang</span>
               </div>
@@ -1475,7 +1544,7 @@
             <input class="song-seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek Song" />
             <span class="song-time">0:00</span>
           </div>
-        </div> 
+        </div>
       </div>
       <p class="song-note">KANTAHIN MO PARA SA'KIN</p>
     </section>
@@ -1551,11 +1620,14 @@
   <audio id="sharedAudio" preload="metadata"></audio>
 
   <script>
+    const FIREBASE_DB_URL = 'https://infonija-wall-default-rtdb.asia-southeast1.firebasedatabase.app';
+
     // 0. AUDIO + FLOATING PLAYER ELEMENTS
     const audioEl = document.getElementById('sharedAudio');
     const songCards = Array.from(document.querySelectorAll('.song-card'));
     const floatingPlayer = document.getElementById('floatingPlayer');
     const fpDiscBtn = document.getElementById('fpDiscBtn');
+    const fpCover = document.getElementById('fpCover');
     const fpTitle = document.getElementById('fpTitle');
     const fpArtist = document.getElementById('fpArtist');
     const fpSeek = document.getElementById('fpSeek');
@@ -1570,6 +1642,7 @@
       const artistEl = card.querySelector('.song-artist');
       return {
         src: card.dataset.src,
+        cover: card.dataset.cover || 'profile.jpg',
         title: titleEl ? titleEl.textContent.trim() : 'Unknown Track',
         artist: artistEl ? artistEl.textContent.trim() : 'Unknown Artist'
       };
@@ -1592,6 +1665,8 @@
         const info = getSongInfo(activeCard);
         fpTitle.textContent = info.title;
         fpArtist.textContent = info.artist;
+        fpCover.src = info.cover;
+        fpCover.alt = `${info.title} cover`;
       }
     }
 
@@ -1628,6 +1703,8 @@
         fpSeek.value = 0;
       }
 
+      syncFloatingPlayerUI(!audioEl.paused);
+
       audioEl.play().then(() => {
         card.classList.add('playing');
         const btnIcon = card.querySelector('.song-play-btn i');
@@ -1642,6 +1719,7 @@
         }
         fpTitle.textContent = `Missing ${info.src}`;
         fpArtist.textContent = 'Check file name';
+        fpCover.src = info.cover;
         syncFloatingPlayerUI(false);
         if (showNotif) showFloatingNotification(3500);
       });
@@ -1676,12 +1754,11 @@
 
     // Floating player interactions
     fpDiscBtn.addEventListener('click', () => {
-      if (floatingPlayer.classList.contains('expanded')) {
-        floatingPlayer.classList.remove('expanded');
-        if (fpCollapseTimer) clearTimeout(fpCollapseTimer);
-      } else {
-        showFloatingNotification(5000);
+      if (!activeCard && songCards.length) {
+        activeCard = songCards[0];
+        syncFloatingPlayerUI(false);
       }
+      showFloatingNotification(5000);
     });
 
     fpPlayBtn.addEventListener('click', () => {
@@ -1712,7 +1789,6 @@
       showFloatingNotification(5000);
     });
 
-    // Reset collapse timer when interacting with floating player
     floatingPlayer.addEventListener('pointerdown', () => {
       if (floatingPlayer.classList.contains('expanded')) {
         showFloatingNotification(5000);
@@ -1869,7 +1945,74 @@
       timeGreetEl.textContent = 'Good evening 🌙';
     }
 
-    // 1. GLOBAL LIVE VIEWS COUNTER
+    // 1A. GLOBAL LIVE LIKES COUNTER (+100M base + Firebase live likes)
+    const likeBtn = document.getElementById('likeBtn');
+    const likeIcon = document.getElementById('likeIcon');
+    const likeCountEl = document.getElementById('likeCount');
+    const LIKE_CACHE_KEY = 'jaalpays_site_likes_v1';
+    const LIKED_FLAG_KEY = 'jaalpays_user_liked_v1';
+    let currentExtraLikes = 0;
+    let isLiking = false;
+
+    function renderLikesDisplay(extraLikes) {
+      currentExtraLikes = Math.max(0, Number(extraLikes) || 0);
+      likeCountEl.textContent = currentExtraLikes > 0
+        ? `+100M + ${currentExtraLikes.toLocaleString()}`
+        : '+100M';
+      const userLiked = localStorage.getItem(LIKED_FLAG_KEY) === '1';
+      likeBtn.classList.toggle('liked', userLiked);
+      likeBtn.setAttribute('aria-pressed', userLiked ? 'true' : 'false');
+      likeIcon.className = userLiked ? 'fa-solid fa-heart' : 'fa-regular fa-heart';
+    }
+
+    async function fetchLiveLikes() {
+      const cached = Number(localStorage.getItem(LIKE_CACHE_KEY) || '0');
+      renderLikesDisplay(cached);
+
+      if (!FIREBASE_DB_URL) return;
+      try {
+        const baseUrl = FIREBASE_DB_URL.replace(/\/+$/, '');
+        const res = await fetch(`${baseUrl}/site_likes.json`);
+        if (!res.ok) throw new Error('Likes fetch error');
+        const val = await res.json();
+        const remoteCount = typeof val === 'number' ? val : 0;
+        localStorage.setItem(LIKE_CACHE_KEY, String(remoteCount));
+        renderLikesDisplay(remoteCount);
+      } catch (err) {
+        console.error('Likes sync error:', err);
+      }
+    }
+
+    likeBtn.addEventListener('click', async () => {
+      if (isLiking) return;
+      isLiking = true;
+
+      const nextCount = currentExtraLikes + 1;
+      localStorage.setItem(LIKED_FLAG_KEY, '1');
+      localStorage.setItem(LIKE_CACHE_KEY, String(nextCount));
+      renderLikesDisplay(nextCount);
+
+      if (FIREBASE_DB_URL) {
+        try {
+          const baseUrl = FIREBASE_DB_URL.replace(/\/+$/, '');
+          const res = await fetch(`${baseUrl}/site_likes.json`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(nextCount)
+          });
+          if (res.ok) {
+            await fetchLiveLikes();
+          }
+        } catch (err) {
+          console.error('Likes save error:', err);
+        }
+      }
+      isLiking = false;
+    });
+
+    fetchLiveLikes();
+
+    // 1B. GLOBAL LIVE VIEWS COUNTER
     async function loadViews() {
       const viewEl = document.getElementById('viewCount');
       try {
@@ -1999,7 +2142,6 @@
           return;
         }
 
-        // Playing from Favorite Songs automatically stops previous/random song and syncs floating player
         playSongCard(card, true);
       });
 
@@ -2021,12 +2163,10 @@
     });
 
     audioEl.addEventListener('ended', () => {
-      // Automatically play next random song when current track finishes
       playRandomSong(true);
     });
 
     // 5. LIVE MESSAGE WALL (Firebase Realtime Database + localStorage fallback)
-    const FIREBASE_DB_URL = 'https://infonija-wall-default-rtdb.asia-southeast1.firebasedatabase.app';
     const GB_PATH = '/message_wall.json';
     const GB_LOCAL_KEY = 'jaalpays_message_wall_cache_v1';
 
@@ -2177,7 +2317,10 @@
 
     fetchLiveComments();
     if (FIREBASE_DB_URL) {
-      setInterval(fetchLiveComments, 8000);
+      setInterval(() => {
+        fetchLiveComments();
+        fetchLiveLikes();
+      }, 8000);
     }
   </script>
 </body>
