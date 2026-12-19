@@ -773,6 +773,27 @@
       color: var(--muted);
     }
 
+    /* --- COMPACT CALENDAR EVENT BADGE --- */
+    .occasion-badge {
+      display: none;
+      margin-top: 0.5rem;
+      padding: 0.24rem 0.72rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--border);
+      transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .occasion-badge.show {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
     .section-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -1495,6 +1516,7 @@
     <div class="status-line">
       <div class="time-greet" id="timeGreeting">Good afternoon ☀️</div>
       <div class="weather-text" id="weatherStatus">Loading weather...</div>
+      <div class="occasion-badge" id="occasionBadge" aria-live="polite"></div>
     </div>
 
     <!-- About / Info -->
@@ -1697,7 +1719,7 @@
           </div>
         </div>
 
-       <div class="song-card" data-src="song6.mp3" data-cover="cover-song6.jpg">
+        <div class="song-card" data-src="song6.mp3" data-cover="cover-song6.jpg">
           <div class="song-top">
             <img class="song-cover" src="cover-song6.jpg" alt="I'm Yours cover" onerror="this.src='profile.jpg'" />
             <div class="song-meta">
@@ -2061,12 +2083,10 @@
     }
 
     viewerVideo.addEventListener('ended', () => {
-      // Smoothly fade video out back to profile.jpg when done
       mediaViewer.classList.remove('video-playing');
     });
 
     viewerVideo.addEventListener('error', () => {
-      // If profile-video.mp4 is missing/unplayable, stay on profile.jpg
       mediaViewer.classList.remove('video-playing');
     });
 
@@ -2226,7 +2246,68 @@
       timeGreetEl.textContent = 'Good evening 🌙';
     }
 
-    // 1A. GLOBAL LIVE LIKES COUNTER (One Like / Unlike Toggle per visitor, exact count only)
+    // --- AUTOMATIC CALENDAR OCCASION BADGE ---
+    (function updateOccasionBadge() {
+      const badge = document.getElementById('occasionBadge');
+      if (!badge) return;
+
+      const now = new Date();
+      const month = now.getMonth() + 1; // 1 = Jan, 12 = Dec
+      const day = now.getDate();
+      const dayOfWeek = now.getDay(); // 0 = Sunday
+
+      let text = '';
+
+      // Priority 1: Exact special dates
+      if (month === 9 && day === 4) {
+        text = "Birthday ko ngayon, batiin mo'ko! 🎉";
+      } else if (month === 12 && day === 30) {
+        text = 'Rizal Day 🇵🇭';
+      } else if (month === 12 && day === 25) {
+        text = 'Merry Christmas! 🎄';
+      } else if (month === 12 && day === 31) {
+        text = 'Happy New Year Eve! 🎆';
+      } else if (month === 1 && day >= 1 && day <= 5) {
+        text = 'Happy New Year! 🎆';
+      } else if (month === 2 && day === 14) {
+        text = "Happy Valentine's Day! ❤️";
+      } else if (month === 4 && day === 9) {
+        text = 'Araw ng Kagitingan 🇵🇭';
+      } else if (month === 5 && day === 1) {
+        text = 'Happy Labor Day! 💪';
+      } else if (month === 6 && day === 12) {
+        text = 'Happy Independence Day! 🇵🇭';
+      } else if (month === 8 && day === 21) {
+        text = 'Ninoy Aquino Day 🇵🇭';
+      } else if (month === 10 && day === 31) {
+        text = 'Happy Halloween! 🎃';
+      } else if (month === 11 && (day === 1 || day === 2)) {
+        text = 'Undas 🕯️';
+      } else if (month === 11 && day === 30) {
+        text = 'Bonifacio Day 🇵🇭';
+      }
+      // Priority 2: Multi-day / month ranges
+      else if (month === 9 && day >= 1 && day <= 3) {
+        text = 'Lapit na birthday ko 🎂';
+      } else if (month === 12) {
+        text = 'Merry Christmas! 🎄';
+      } else if (month === 2 && day <= 13) {
+        text = 'Love Month na! 💘';
+      }
+      // Priority 3: Every Sunday
+      else if (dayOfWeek === 0) {
+        text = 'Happy Sunday! ☀️';
+      }
+
+      if (text) {
+        badge.textContent = text;
+        badge.classList.add('show');
+      } else {
+        badge.classList.remove('show');
+      }
+    })();
+
+    // 1A. GLOBAL LIVE LIKES COUNTER
     const likeBtn = document.getElementById('likeBtn');
     const likeIcon = document.getElementById('likeIcon');
     const likeCountEl = document.getElementById('likeCount');
