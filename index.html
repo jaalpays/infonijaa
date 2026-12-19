@@ -583,6 +583,214 @@
       color: rgba(248, 250, 252, 0.82);
     }
 
+    /* --- FLOATING MINI CALENDAR MODAL --- */
+    .calendar-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(10px);
+      z-index: 1250;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.35s ease;
+    }
+
+    .calendar-modal.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .cal-card {
+      width: min(350px, 92vw);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.1rem 1rem 1rem;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+      transform: scale(0.84) translateY(16px);
+      opacity: 0;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+      text-align: center;
+    }
+
+    .calendar-modal.active .cal-card {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+    }
+
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .cal-nav-group {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .cal-icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 0.8rem;
+      transition: border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+
+    .cal-icon-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .cal-icon-btn:active {
+      transform: scale(0.92);
+    }
+
+    .cal-month-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 0.2rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .cal-weekdays span {
+      font-size: 0.67rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .cal-weekdays span.sun {
+      color: #ef4444;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 0.25rem;
+    }
+
+    .cal-day {
+      position: relative;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text);
+      background: transparent;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+    }
+
+    .cal-day.empty {
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .cal-day:hover:not(.empty) {
+      background: var(--accent-soft);
+      border-color: var(--border);
+    }
+
+    .cal-day.sun {
+      color: #ef4444;
+    }
+
+    .cal-day.today {
+      background: var(--accent);
+      color: #ffffff !important;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.32);
+    }
+
+    .cal-day.special:not(.today) {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .cal-day.birthday-mark:not(.today) {
+      background: rgba(239, 68, 68, 0.12);
+      border-color: #ef4444;
+      color: #ef4444;
+    }
+
+    .cal-dot {
+      position: absolute;
+      bottom: 3px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .cal-event-box {
+      margin-top: 0.85rem;
+      padding: 0.65rem 0.8rem;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: left;
+      min-height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .cal-event-text {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .cal-jump-btn {
+      border: none;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.28rem 0.6rem;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.15s ease;
+    }
+
+    .cal-jump-btn:active {
+      transform: scale(0.95);
+    }
+
     .name-row {
       display: inline-flex;
       align-items: center;
@@ -773,10 +981,45 @@
       color: var(--muted);
     }
 
-    /* --- COMPACT CALENDAR EVENT BADGE --- */
+    /* --- COMPACT DATE + CALENDAR OCCASION PILLS --- */
+    .status-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      margin-top: 0.55rem;
+    }
+
+    .date-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.24rem 0.72rem;
+      border-radius: 999px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+
+    .date-pill-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .date-pill-btn:active {
+      transform: scale(0.96);
+    }
+
     .occasion-badge {
       display: none;
-      margin-top: 0.5rem;
       padding: 0.24rem 0.72rem;
       border-radius: 999px;
       font-size: 0.74rem;
@@ -1431,6 +1674,45 @@
     </div>
   </div>
 
+  <!-- FLOATING MINI CALENDAR MODAL -->
+  <div class="calendar-modal" id="calendarModal" role="dialog" aria-modal="true" aria-label="Mini Calendar">
+    <div class="cal-card" id="calCard">
+      <div class="cal-header">
+        <div class="cal-nav-group">
+          <button class="cal-icon-btn" id="calPrevBtn" type="button" aria-label="Previous month">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+          <button class="cal-icon-btn" id="calNextBtn" type="button" aria-label="Next month">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+        </div>
+        <div class="cal-month-title" id="calMonthTitle">December 2026</div>
+        <button class="cal-icon-btn" id="calCloseBtn" type="button" aria-label="Close calendar">
+          <i class="fas fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="cal-weekdays">
+        <span class="sun">Sun</span>
+        <span>Mon</span>
+        <span>Tue</span>
+        <span>Wed</span>
+        <span>Thu</span>
+        <span>Fri</span>
+        <span>Sat</span>
+      </div>
+
+      <div class="cal-grid" id="calGrid"></div>
+
+      <div class="cal-event-box">
+        <span class="cal-event-text" id="calEventText">Tap a date to see details</span>
+        <button class="cal-jump-btn" id="calJumpBday" type="button" title="Jump to September">
+          Sep 4 🎂
+        </button>
+      </div>
+    </div>
+  </div>
+
   <button class="theme-btn" id="themeToggle" aria-label="Toggle dark mode" title="Toggle Dark/Light Mode">
     <i class="fas fa-moon" id="themeIcon"></i>
   </button>
@@ -1516,7 +1798,13 @@
     <div class="status-line">
       <div class="time-greet" id="timeGreeting">Good afternoon ☀️</div>
       <div class="weather-text" id="weatherStatus">Loading weather...</div>
-      <div class="occasion-badge" id="occasionBadge" aria-live="polite"></div>
+      <div class="status-pills">
+        <button class="date-pill-btn" id="openCalendarBtn" type="button" title="Tap to open mini calendar">
+          <i class="fa-regular fa-calendar"></i>
+          <span id="todayDateLabel">December 2026</span>
+        </button>
+        <div class="occasion-badge" id="occasionBadge" aria-live="polite"></div>
+      </div>
     </div>
 
     <!-- About / Info -->
@@ -2142,13 +2430,171 @@
 
     mediaViewer.addEventListener('click', () => closeMediaViewer(false));
 
+    // 0C. FLOATING MINI CALENDAR MODAL
+    const openCalendarBtn = document.getElementById('openCalendarBtn');
+    const todayDateLabel = document.getElementById('todayDateLabel');
+    const calendarModal = document.getElementById('calendarModal');
+    const calPrevBtn = document.getElementById('calPrevBtn');
+    const calNextBtn = document.getElementById('calNextBtn');
+    const calCloseBtn = document.getElementById('calCloseBtn');
+    const calMonthTitle = document.getElementById('calMonthTitle');
+    const calGrid = document.getElementById('calGrid');
+    const calEventText = document.getElementById('calEventText');
+    const calJumpBday = document.getElementById('calJumpBday');
+
+    const MONTH_NAMES = [
+      'January', 'February', 'March', 'April', 'May', 'June',
+      'July', 'August', 'September', 'October', 'November', 'December'
+    ];
+
+    const SPECIAL_DATES = {
+      '1-1': 'New Year’s Day 🎆',
+      '2-14': "Valentine's Day ❤️",
+      '4-9': 'Araw ng Kagitingan 🇵🇭',
+      '5-1': 'Labor Day 💪',
+      '6-12': 'Independence Day 🇵🇭',
+      '8-21': 'Ninoy Aquino Day 🇵🇭',
+      '9-4': 'Birthday ko 🎂🎉',
+      '10-31': 'Halloween 🎃',
+      '11-1': 'Undas 🕯️',
+      '11-2': 'Undas 🕯️',
+      '11-30': 'Bonifacio Day 🇵🇭',
+      '12-25': 'Christmas Day 🎄',
+      '12-30': 'Rizal Day 🇵🇭',
+      '12-31': "New Year's Eve 🎆"
+    };
+
+    const realToday = new Date();
+    let calViewYear = realToday.getFullYear();
+    let calViewMonth = realToday.getMonth();
+    let calOpenFromHistory = false;
+
+    if (todayDateLabel) {
+      todayDateLabel.textContent = `${MONTH_NAMES[realToday.getMonth()]} ${realToday.getDate()}, ${realToday.getFullYear()}`;
+    }
+
+    function renderMiniCalendar(year, month) {
+      calMonthTitle.textContent = `${MONTH_NAMES[month]} ${year}`;
+      calGrid.innerHTML = '';
+
+      const firstDayIdx = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+      for (let i = 0; i < firstDayIdx; i++) {
+        const blank = document.createElement('div');
+        blank.className = 'cal-day empty';
+        calGrid.appendChild(blank);
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cal-day';
+        btn.textContent = d;
+
+        const key = `${month + 1}-${d}`;
+        const specialLabel = SPECIAL_DATES[key];
+        const dayOfWeek = new Date(year, month, d).getDay();
+
+        const isToday =
+          year === realToday.getFullYear() &&
+          month === realToday.getMonth() &&
+          d === realToday.getDate();
+
+        if (dayOfWeek === 0) btn.classList.add('sun');
+        if (isToday) btn.classList.add('today');
+        if (specialLabel) {
+          btn.classList.add(key === '9-4' ? 'birthday-mark' : 'special');
+          const dot = document.createElement('span');
+          dot.className = 'cal-dot';
+          btn.appendChild(dot);
+        }
+
+        btn.addEventListener('click', () => {
+          const dateStr = `${MONTH_NAMES[month]} ${d}, ${year}`;
+          if (key === '9-4') {
+            calEventText.textContent = `${dateStr} • Birthday ko 🎂🎉`;
+          } else if (specialLabel) {
+            calEventText.textContent = `${dateStr} • ${specialLabel}`;
+          } else if (isToday) {
+            calEventText.textContent = `${dateStr} • Today`;
+          } else if (dayOfWeek === 0) {
+            calEventText.textContent = `${dateStr} • Happy Sunday! ☀️`;
+          } else {
+            calEventText.textContent = dateStr;
+          }
+        });
+
+        calGrid.appendChild(btn);
+      }
+    }
+
+    function openCalendarModal() {
+      if (calendarModal.classList.contains('active')) return;
+      calViewYear = realToday.getFullYear();
+      calViewMonth = realToday.getMonth();
+      renderMiniCalendar(calViewYear, calViewMonth);
+      const todayKey = `${realToday.getMonth() + 1}-${realToday.getDate()}`;
+      calEventText.textContent = SPECIAL_DATES[todayKey]
+        ? `${MONTH_NAMES[realToday.getMonth()]} ${realToday.getDate()} • ${SPECIAL_DATES[todayKey]}`
+        : `Today: ${MONTH_NAMES[realToday.getMonth()]} ${realToday.getDate()}, ${realToday.getFullYear()}`;
+      calendarModal.classList.add('active');
+      history.pushState({ calendarModalOpen: true }, '');
+    }
+
+    function closeCalendarModal(fromPopstate = false) {
+      if (!calendarModal.classList.contains('active')) return;
+      calendarModal.classList.remove('active');
+      if (!fromPopstate && history.state && history.state.calendarModalOpen) {
+        calOpenFromHistory = true;
+        history.back();
+      }
+    }
+
+    openCalendarBtn.addEventListener('click', openCalendarModal);
+    calCloseBtn.addEventListener('click', () => closeCalendarModal(false));
+
+    calendarModal.addEventListener('click', (e) => {
+      if (e.target === calendarModal) closeCalendarModal(false);
+    });
+
+    calPrevBtn.addEventListener('click', () => {
+      calViewMonth--;
+      if (calViewMonth < 0) {
+        calViewMonth = 11;
+        calViewYear--;
+      }
+      renderMiniCalendar(calViewYear, calViewMonth);
+    });
+
+    calNextBtn.addEventListener('click', () => {
+      calViewMonth++;
+      if (calViewMonth > 11) {
+        calViewMonth = 0;
+        calViewYear++;
+      }
+      renderMiniCalendar(calViewYear, calViewMonth);
+    });
+
+    calJumpBday.addEventListener('click', () => {
+      calViewMonth = 8; // September (0-indexed)
+      renderMiniCalendar(calViewYear, calViewMonth);
+      calEventText.textContent = `September 4, ${calViewYear} • Birthday ko 🎂🎉`;
+    });
+
     window.addEventListener('popstate', () => {
       if (viewerOpenFromHistory) {
         viewerOpenFromHistory = false;
         return;
       }
+      if (calOpenFromHistory) {
+        calOpenFromHistory = false;
+        return;
+      }
       if (mediaViewer.classList.contains('active')) {
         closeMediaViewer(true);
+      } else if (calendarModal.classList.contains('active')) {
+        closeCalendarModal(true);
       }
     });
 
@@ -2252,13 +2698,12 @@
       if (!badge) return;
 
       const now = new Date();
-      const month = now.getMonth() + 1; // 1 = Jan, 12 = Dec
+      const month = now.getMonth() + 1;
       const day = now.getDate();
-      const dayOfWeek = now.getDay(); // 0 = Sunday
+      const dayOfWeek = now.getDay();
 
       let text = '';
 
-      // Priority 1: Exact special dates
       if (month === 9 && day === 4) {
         text = "Birthday ko ngayon, batiin mo'ko! 🎉";
       } else if (month === 12 && day === 30) {
@@ -2285,17 +2730,13 @@
         text = 'Undas 🕯️';
       } else if (month === 11 && day === 30) {
         text = 'Bonifacio Day 🇵🇭';
-      }
-      // Priority 2: Multi-day / month ranges
-      else if (month === 9 && day >= 1 && day <= 3) {
+      } else if (month === 9 && day >= 1 && day <= 3) {
         text = 'Lapit na birthday ko 🎂';
       } else if (month === 12) {
         text = 'Merry Christmas! 🎄';
       } else if (month === 2 && day <= 13) {
         text = 'Love Month na! 💘';
-      }
-      // Priority 3: Every Sunday
-      else if (dayOfWeek === 0) {
+      } else if (dayOfWeek === 0) {
         text = 'Happy Sunday! ☀️';
       }
 
@@ -2678,9 +3119,9 @@
       await postLiveComment(entry);
     });
 
-    fetchLiveComments();
+    etchLives();
     if (FIREBASE_DB_URL) {
-      setInterval(() => {
+      setIntersetInterval
         fetchLiveComments();
         fetchLiveLikes();
       }, 8000);
