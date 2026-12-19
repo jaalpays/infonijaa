@@ -3119,9 +3119,9 @@
       await postLiveComment(entry);
     });
 
-    etchLives();
+    fetchLiveComments();
     if (FIREBASE_DB_URL) {
-      setIntersetInterval
+      setInterval(() => {
         fetchLiveComments();
         fetchLiveLikes();
       }, 8000);
