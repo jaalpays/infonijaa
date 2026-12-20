@@ -5,5 +5,8 @@ window.FAVORITE_SONGS = [
   { artist: "RAPROJECT SIX", title: "Alabang", src: "song4.mp3", cover: "cover-song4.jpg" },
   { artist: "Paramore", title: "The Only Exception", src: "song5.mp3", cover: "cover-song5.jpg" },
   { artist: "Jason Mraz", title: "I'm Yours", src: "song6.mp3", cover: "cover-song6.jpg" },
-  { artist: "Ne-Yo", title: "So Sick", src: "song7.mp3", cover: "cover-song7.jpg" }
+  { artist: "Ne-Yo", title: "So Sick", src: "song7.mp3", cover: "cover-song7.jpg" },
+  { artist: "Dido", title: "Thank You", src: "song8.mp3", cover: "cover-song8.jpg" },
+  { artist: "Restless Heart", title: "When She Cries", src: "song9.mp3", cover: "cover-song9.jpg" },
+  { artist: "Ricky Montgomery", title: "Line Without a Hook", src: "song10.mp3", cover: "cover-song10.jpg" }
 ];
