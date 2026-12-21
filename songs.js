@@ -12,5 +12,22 @@ window.FAVORITE_SONGS = [
   { artist: "La Mave", title: "Chinay", src: "music/song11.mp3", cover: "music/cover-song11.jpg" },
   { artist: "HELLMERRY", title: "Summer Crush", src: "music/song12.mp3", cover: "music/cover-song12.jpg" },
   { artist: "RAPROJECT SIX", title: "Shuloks", src: "music/song13.mp3", cover: "music/cover-song13.jpg" },
- { artist: "Aviwkila", title: "I Like You so Much, You'll Know It", src: "music/song14.mp3", cover: "music/cover-song14.jpg" } 
+  { artist: "Aviwkila", title: "I Like You so Much, You'll Know It", src: "music/song14.mp3", cover: "music/cover-song14.jpg" },
+  { artist: "Nateman, La Mave", title: "Dominga", src: "music/song15.mp3", cover: "music/cover-song15.jpg" },
+  { artist: "La Mave", title: "Vibrate", src: "music/song16.mp3", cover: "music/cover-song16.jpg" },
+  { artist: "Gat Putch, Tus Brothers", title: "Halik Sobrang Diin", src: "music/song17.mp3", cover: "music/cover-song17.jpg" },
+  { artist: "Gat Putch, Louie Grammz, Mi'Kel", title: "Halik Sobrang Diin Pt. 2", src: "music/song18.mp3", cover: "music/cover-song18.jpg" },
+  { artist: "Hev Abi", title: "PWEDE BANG?", src: "music/song19.mp3", cover: "music/cover-song19.jpg" },
+  { artist: "Kyle Raphael", title: "Libu-Libong Buwan ( Uuwian )", src: "music/song20.mp3", cover: "music/cover-song20.jpg" },
+  { artist: "Cup of Joe", title: "Misteryoso", src: "music/song21.mp3", cover: "music/cover-song21.jpg" },
+  { artist: "Mariah Deborah", title: "Na Para Bang", src: "music/song22.mp3", cover: "music/cover-song22.jpg" },
+  { artist: "Skusta Clee", title: "Rosas", src: "music/song23.mp3", cover: "music/cover-song23.jpg" },
+  { artist: "Ben & Ben", title: "Lifetime ( Reimagined )", src: "music/song24.mp3", cover: "music/cover-song24.jpg" },
+  { artist: "Lola Amour", title: "Raining In Manila", src: "music/song25.mp3", cover: "music/cover-song25.jpg" },
+  { artist: "James Reid", title: "Randomatic", src: "music/song26.mp3", cover: "music/cover-song26.jpg" },
+  { artist: "Just Hush, JOLO, Rjay Ty", title: "Co-Pilot", src: "music/song27.mp3", cover: "music/cover-song27.jpg" },
+  { artist: "Elliot James Reay", title: "I Think They Call This Love", src: "music/song28.mp3", cover: "music/cover-song28.jpg" },
+  { artist: "Ravyn Lenae", title: "Love Me Not", src: "music/song29.mp3", cover: "music/cover-song29.jpg" },
+  { artist: "Yung Kai", title: "Blue", src: "music/song30.mp3", cover: "music/cover-song30.jpg" },
+  { artist: "Katy Perry", title: "The One That Got Away", src: "music/song31.mp3", cover: "music/cover-song31.jpg" }
 ];
