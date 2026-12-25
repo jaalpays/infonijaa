@@ -2,6 +2,7 @@ window.FAVORITE_SONGS = [
   { artist: "Cozyivy", title: "BUZZERLIGHTYR", src: "music/song0.mp3", cover: "music/cover-song0.jpg" },
   { artist: "Cean Jr.", title: "YK", src: "music/song1.mp3", cover: "music/cover-song1.jpg" },
   { artist: "Skusta Clee", title: "MYSB ( Miss You so Bad )", src: "music/song2.mp3", cover: "music/cover-song2.jpg" },
+  { artist: "Krissy & Erica", title: "12:51", src: "music/song02.mp3", cover: "music/cover-song02.jpg" },
   { artist: "JAO", title: "TORPE", src: "music/song3.mp3", cover: "music/cover-song3.jpg" },
   { artist: "RAPROJECT SIX", title: "Alabang", src: "music/song4.mp3", cover: "music/cover-song4.jpg" },
   { artist: "Paramore", title: "The Only Exception", src: "music/song5.mp3", cover: "music/cover-song5.jpg" },
